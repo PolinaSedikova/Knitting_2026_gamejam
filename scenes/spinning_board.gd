@@ -2,6 +2,7 @@ class_name SpinningBoard
 extends Control
 
 signal close_requested
+signal layer_completed(layer_number: int)
 
 const LAYERS := [
 	[Vector2(210, 150), Vector2(328, 132), Vector2(510, 128), Vector2(320, 290), Vector2(612, 266)],
@@ -11,7 +12,7 @@ const LAYERS := [
 const NAIL_RADIUS := 13.0
 const WRAP_RADIUS := NAIL_RADIUS + 2.0
 const WRAP_SEGMENTS := 48
-const SPOOL_OUTLET := Vector2(650, 400)
+const SPOOL_OUTLET := Vector2(734, 240)
 const NEEDLE_START := Vector2(554, 328)
 const NEEDLE_LENGTH := 34.0
 const GRAVITY := 900.0
@@ -115,6 +116,7 @@ func _update_lit_nails() -> void:
 			_hint.text = "Слой готов! Можно приступать к следующему слою."
 		else:
 			_hint.text = "Все слои готовы!"
+		layer_completed.emit(_layer_index + 1)
 
 
 func _move_needle(motion: Vector2) -> void:
@@ -219,16 +221,6 @@ func _inside_corner(point: Vector2, start: Vector2, bend: Vector2, end: Vector2,
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.22, 0.15, 0.12))
-	draw_rect(Rect2(Vector2(12, 56), size - Vector2(24, 100)), Color(0.88, 0.78, 0.64))
-
-	draw_rect(Rect2(SPOOL_OUTLET + Vector2(0, -23), Vector2(30, 46)), THREAD_COLOR)
-	for row in range(-16, 20, 7):
-		var side := SPOOL_OUTLET + Vector2(1, row)
-		draw_line(side, side + Vector2(28, -3), Color(0.78, 0.29, 0.34), 2.0, true)
-	var wood := Color(0.40, 0.25, 0.16)
-	draw_rect(Rect2(SPOOL_OUTLET + Vector2(-4, -26), Vector2(38, 6)), wood)
-	draw_rect(Rect2(SPOOL_OUTLET + Vector2(-4, 20), Vector2(38, 6)), wood)
 	draw_polyline(_thread, THREAD_COLOR, 3.0, true)
 
 	for index in range(_nails.size()):

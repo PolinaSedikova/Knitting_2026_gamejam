@@ -10,7 +10,7 @@ height = 20.0
 [node name="Player" type="CharacterBody2D" unique_id=94250272 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_player")
-sprite_height = 50.0
+sprite_height = 40.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=195213758]
 texture_filter = 2

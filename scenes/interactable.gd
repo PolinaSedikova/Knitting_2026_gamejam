@@ -2,11 +2,12 @@ class_name Interactable
 extends StaticBody2D
 ## Предмет, с которым можно взаимодействовать по клавише E рядом.
 ##
-## kind = "phrase" — над головой персонажа появляется фраза.
+## kind = "phrase" — внизу экрана появляется фраза.
 ## kind = "window" — открывается окно, закрывается по Escape.
 ## kind = "spinning" — открывается поле прялки.
+## kind = "disappear" — предмет убирается с карты.
 
-@export_enum("phrase", "window", "spinning") var kind := "phrase"
+@export_enum("phrase", "window", "spinning", "disappear") var kind := "phrase"
 @export_multiline var text := "Привет!"
 @export var phrase_seconds := 3.0
 @export var interaction_radius := 48.0
@@ -61,5 +62,7 @@ func _activate(player: Node2D) -> void:
 	match kind:
 		"window", "spinning":
 			_ui.show_window(text, player, kind == "spinning")
+		"disappear":
+			queue_free()
 		_:
-			_ui.show_phrase(player, text, phrase_seconds)
+			_ui.show_phrase(text, phrase_seconds)

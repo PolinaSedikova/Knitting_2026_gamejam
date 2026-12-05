@@ -26,9 +26,8 @@ func _close() -> void:
 		return
 	_started = true
 	var ui := _interaction_ui()
-	var player := get_tree().get_first_node_in_group(&"player") as Node2D
-	if ui and player:
-		ui.show_phrase(player, "Нажми любую кнопку", InteractionUI.UNTIL_BUTTON_PRESS)
+	if ui:
+		ui.show_phrase("Нажми любую кнопку", InteractionUI.UNTIL_BUTTON_PRESS)
 
 
 func _on_continue_pressed() -> void:
