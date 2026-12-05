@@ -1,0 +1,443 @@
+[gd_scene format=3 uid="uid://noii0436nxop"]
+
+[ext_resource type="PackedScene" uid="uid://c2jai6dso5wj5" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://b77shb4tvejyf" path="res://assets/background/tree_1.png" id="1_t1rx8"]
+[ext_resource type="Texture2D" uid="uid://ckkdej8exgmcb" path="res://assets/background/tree_2.png" id="2_8iemx"]
+[ext_resource type="Texture2D" uid="uid://wgky6eeu8bej" path="res://assets/background/tree_6.png" id="3_64w2a"]
+[ext_resource type="Texture2D" uid="uid://dftjfyr0hh0et" path="res://assets/background/tree_5.png" id="4_fpun6"]
+[ext_resource type="Script" uid="uid://fph72vsbedu2" path="res://scenes/interactable.gd" id="4_interactable"]
+[ext_resource type="Script" uid="uid://36a5wn15yfu1" path="res://scenes/interaction_ui.gd" id="5_ui"]
+[ext_resource type="Texture2D" uid="uid://csl8m7dlchdr3" path="res://assets/background/tree_4.png" id="5_wc255"]
+[ext_resource type="Texture2D" uid="uid://oj84pmhi2i2j" path="res://assets/background/tree_3.png" id="6_arp2o"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu.tscn" id="6_menu"]
+[ext_resource type="Texture2D" uid="uid://c6f7qa7o8ypu" path="res://assets/interactables/baba_morena.png" id="7_5k0ak"]
+[ext_resource type="Texture2D" uid="uid://df0g52d10tcvg" path="res://assets/interactables/log3.png" id="7_fpun6"]
+[ext_resource type="Script" uid="uid://c7la62uwqlq23" path="res://scenes/spinning_board.gd" id="7_spinning_board"]
+[ext_resource type="Texture2D" uid="uid://cra0l54lq0d0d" path="res://assets/interactables/log.png" id="8_wc255"]
+[ext_resource type="Texture2D" uid="uid://0hfuooqcpfnh" path="res://assets/interactables/log2.png" id="9_arp2o"]
+[ext_resource type="Texture2D" uid="uid://cojgbxvun2t8i" path="res://assets/interactables/baba_morena_koch1.png" id="10_baba1"]
+[ext_resource type="Texture2D" uid="uid://bokgretseb60m" path="res://assets/interactables/baba_morena_koch2.png" id="11_baba2"]
+[ext_resource type="Texture2D" uid="uid://c0bcjkta4yvtd" path="res://assets/interactables/baba_morena_koch3.png" id="12_baba3"]
+[ext_resource type="Texture2D" uid="uid://wgw6b8qdmxe5" path="res://assets/interactables/baba_morena_koch4.png" id="13_baba4"]
+[ext_resource type="Texture2D" uid="uid://bie5wspbtmrxo" path="res://assets/interactables/baba_morena_koch5.png" id="14_baba5"]
+[ext_resource type="Texture2D" uid="uid://bw7uouvlxdcvc" path="res://assets/interactables/baba_morena_koch6.png" id="15_baba6"]
+[ext_resource type="Texture2D" uid="uid://ckric80hwbnlm" path="res://assets/interactables/baba_morena_koch7.png" id="16_baba7"]
+[ext_resource type="Texture2D" uid="uid://bnbh81cukjnvi" path="res://assets/interactables/baba_morena_koch8.png" id="17_baba8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(24, 531)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(56, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sign"]
+size = Vector2(14, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chest"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spinning_wheel"]
+size = Vector2(40, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_villager"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_baba1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_baba2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_baba3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_baba4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_baba5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_baba6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_baba7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_baba8")
+}],
+"loop": 1,
+"name": &"baba",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 19.646883
+
+[sub_resource type="Shader" id="Shader_book_print"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+
+void fragment() {
+	vec2 uv = SCREEN_UV;
+	vec2 ink_shift = vec2(3.0, 1.5) * SCREEN_PIXEL_SIZE;
+	vec3 scene_color = texture(screen_texture, uv).rgb;
+	vec3 shifted_ink = vec3(texture(screen_texture, uv + ink_shift).r, scene_color.g,
+		texture(screen_texture, uv - ink_shift).b);
+	vec3 ink = mix(scene_color, shifted_ink, 0.62);
+	float brightness = dot(ink, vec3(0.299, 0.587, 0.114));
+	ink = mix(ink, vec3(brightness), 0.12);
+	ink = mix(ink, vec3(0.98, 0.91, 0.77), 0.09) * vec3(1.0, 0.97, 0.88);
+
+	vec2 pixel = floor(FRAGCOORD.xy);
+	float grain = fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715)))) - 0.5;
+	COLOR = vec4(clamp(ink + vec3(grain * 0.14), 0.0, 1.0), 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_book_print"]
+shader = SubResource("Shader_book_print")
+
+[node name="Level" type="Node2D" unique_id=400766368]
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=64600032]
+offset_left = -490.0
+offset_top = -269.0
+offset_right = 470.0
+offset_bottom = 291.0
+color = Color(0, 0.37534875, 0.7344054, 1)
+
+[node name="Ground" type="ColorRect" parent="." unique_id=54698927]
+offset_left = -400.0
+offset_top = -1180.0
+offset_right = 400.0
+offset_bottom = 207.0
+color = Color(0.93788934, 0.9999998, 0.9987996, 1)
+
+[node name="BackgroundObjects" type="Node2D" parent="." unique_id=428100957]
+
+[node name="Tree4" type="TextureRect" parent="BackgroundObjects" unique_id=147236695]
+offset_left = 214.0
+offset_top = -25.0
+offset_right = 278.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("5_wc255")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree1" type="TextureRect" parent="BackgroundObjects" unique_id=1659511990]
+offset_left = 152.0
+offset_top = -40.0
+offset_right = 269.0
+offset_bottom = 77.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree2" type="TextureRect" parent="BackgroundObjects" unique_id=120641900]
+offset_left = -318.0
+offset_top = -75.0
+offset_right = -190.0
+offset_bottom = 53.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree6" type="TextureRect" parent="BackgroundObjects" unique_id=2055229012]
+offset_left = -175.0
+offset_top = -260.0
+offset_right = -111.0
+offset_bottom = -196.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree5" type="TextureRect" parent="BackgroundObjects" unique_id=1105883077]
+offset_left = -225.0
+offset_top = -31.0
+offset_right = -145.0
+offset_bottom = 49.0
+mouse_filter = 2
+texture = ExtResource("4_fpun6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree8" type="TextureRect" parent="BackgroundObjects" unique_id=453128818]
+offset_left = -766.0
+offset_top = -28.0
+offset_right = -652.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree9" type="TextureRect" parent="BackgroundObjects" unique_id=316536508]
+offset_left = -484.0
+offset_top = -16.0
+offset_right = -370.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree7" type="TextureRect" parent="BackgroundObjects" unique_id=1664466677]
+offset_left = -484.0
+offset_top = -16.0
+offset_right = -370.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree3" type="TextureRect" parent="BackgroundObjects" unique_id=695475677]
+offset_left = -202.0
+offset_top = -4.0
+offset_right = -88.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("7_5k0ak")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Snowdrift1" type="TextureRect" parent="BackgroundObjects" unique_id=860002611]
+offset_left = -48.0
+offset_top = 14.0
+offset_right = -25.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = ExtResource("7_fpun6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Snowdrift2" type="TextureRect" parent="BackgroundObjects" unique_id=1707670420]
+offset_left = -64.0
+offset_top = 46.0
+offset_right = -28.300003
+offset_bottom = 67.0
+mouse_filter = 2
+texture = ExtResource("8_wc255")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Snowdrift3" type="TextureRect" parent="BackgroundObjects" unique_id=21717910]
+offset_left = 39.0
+offset_top = 36.0
+offset_right = 64.0
+offset_bottom = 61.0
+mouse_filter = 2
+texture = ExtResource("9_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=2110439674]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=857631134]
+position = Vector2(-4, -1195)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1485625678]
+position = Vector2(0, 212)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=633691982]
+position = Vector2(-405, -47)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=891347647]
+position = Vector2(412, -65.5)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Crate" type="StaticBody2D" parent="." unique_id=974176047]
+position = Vector2(150, -60)
+
+[node name="Shape" type="CollisionShape2D" parent="Crate" unique_id=1692971192]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Visual" type="Polygon2D" parent="Crate" unique_id=1839032711]
+color = Color(0.545, 0.427, 0.278, 1)
+polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
+
+[node name="Sign" type="StaticBody2D" parent="." unique_id=282523714 groups=["interactable"]]
+position = Vector2(90, 20)
+script = ExtResource("4_interactable")
+text = "Дальше — на север."
+
+[node name="Visual" type="Polygon2D" parent="Sign" unique_id=1786955976]
+color = Color(0.42, 0.33, 0.22, 1)
+polygon = PackedVector2Array(-7, 14, 7, 14, 7, -18, -7, -18)
+
+[node name="Shape" type="CollisionShape2D" parent="Sign" unique_id=1665515376]
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Chest" type="StaticBody2D" parent="." unique_id=267702804 groups=["interactable"]]
+position = Vector2(-120, -10)
+script = ExtResource("4_interactable")
+kind = "window"
+text = "Старый сундук. Внутри — записка: «Не забудь закрыть окно по Escape»."
+
+[node name="Visual" type="Polygon2D" parent="Chest" unique_id=1900695024]
+color = Color(0.55, 0.38, 0.2, 1)
+polygon = PackedVector2Array(-24, 6, 24, 6, 24, -12, -24, -12)
+
+[node name="Shape" type="CollisionShape2D" parent="Chest" unique_id=2000952589]
+shape = SubResource("RectangleShape2D_chest")
+
+[node name="SpinningWheel" type="StaticBody2D" parent="." unique_id=2088022740 groups=["interactable"]]
+position = Vector2(0, -68)
+script = ExtResource("4_interactable")
+kind = "spinning"
+
+[node name="Frame" type="Polygon2D" parent="SpinningWheel" unique_id=1962579516]
+color = Color(0.49, 0.29, 0.16, 1)
+polygon = PackedVector2Array(-19, 13, -10, -5, 14, -5, 19, 13, 14, 13, 10, 5, -10, 5, -14, 13)
+
+[node name="Wheel" type="Line2D" parent="SpinningWheel" unique_id=833820397]
+points = PackedVector2Array(-5, -16, 3, -13, 6, -6, 3, 1, -5, 4, -13, 1, -16, -6, -13, -13)
+closed = true
+width = 2.5
+default_color = Color(0.7, 0.46, 0.25, 1)
+
+[node name="Spokes" type="Line2D" parent="SpinningWheel" unique_id=1101358482]
+points = PackedVector2Array(-5, -16, -5, 4, -5, -6, -16, -6, 6, -6)
+width = 1.5
+default_color = Color(0.7, 0.46, 0.25, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="SpinningWheel" unique_id=720783015]
+shape = SubResource("RectangleShape2D_spinning_wheel")
+
+[node name="Villager" type="StaticBody2D" parent="." unique_id=670508551 groups=["interactable"]]
+position = Vector2(-68, -54)
+script = ExtResource("4_interactable")
+text = "Привет! Прялка стоит чуть дальше, на севере."
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Villager" unique_id=1705828550]
+texture_filter = 2
+position = Vector2(-3.999999, 0.99999905)
+scale = Vector2(0.13401787, 0.13401787)
+sprite_frames = SubResource("SpriteFrames_villager")
+animation = &"baba"
+autoplay = "baba"
+offset = Vector2(0, -258)
+
+[node name="Shape" type="CollisionShape2D" parent="Villager" unique_id=132854421]
+position = Vector2(-4, -34)
+shape = SubResource("CircleShape2D_npc")
+
+[node name="Player" parent="." unique_id=58331534 instance=ExtResource("1_player")]
+position = Vector2(0, 40)
+
+[node name="BookPrint" type="CanvasLayer" parent="." unique_id=892971800]
+
+[node name="WorldCapture" type="BackBufferCopy" parent="BookPrint" unique_id=1165981429]
+copy_mode = 2
+
+[node name="Screen" type="ColorRect" parent="BookPrint" unique_id=868536893]
+material = SubResource("ShaderMaterial_book_print")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InteractionUI" type="CanvasLayer" parent="." unique_id=226550832]
+layer = 2
+script = ExtResource("5_ui")
+
+[node name="Phrase" type="Label" parent="InteractionUI" unique_id=1727681310]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+
+[node name="Window" type="Control" parent="InteractionUI" unique_id=24775043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="InteractionUI/Window" unique_id=24760151]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="InteractionUI/Window" unique_id=1414842631]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text" type="Label" parent="InteractionUI/Window/Panel" unique_id=591943028]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 180.0
+text = "Текст"
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="InteractionUI/Window/Panel" unique_id=1087710107]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 186.0
+offset_right = 420.0
+offset_bottom = 206.0
+text = "Esc — закрыть"
+horizontal_alignment = 1
+
+[node name="SpinningBoard" type="Control" parent="InteractionUI/Window" unique_id=867131196]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -240.0
+offset_right = 390.0
+offset_bottom = 240.0
+script = ExtResource("7_spinning_board")
+
+[node name="Title" type="Label" parent="InteractionUI/Window/SpinningBoard" unique_id=245185065]
+layout_mode = 0
+offset_right = 780.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 24
+text = "Прялка"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="InteractionUI/Window/SpinningBoard" unique_id=1882675572]
+layout_mode = 0
+offset_top = 436.0
+offset_right = 780.0
+offset_bottom = 480.0
+text = "WASD / стрелки — вести иглу     Esc — закрыть"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" parent="." unique_id=884588523 instance=ExtResource("6_menu")]
