@@ -1,4 +1,9 @@
-res://scenes/interactable.gd
+res://scenes/interaction_ui.gd
 res://scenes/main_menu.gd
-res://scenes/rabbit.gd
 res://scenes/spinning_board.gd
+res://scenes/spring_wave.gd
+res://scenes/spring_wave.gdshader
+res://scenes/level.tscn
+res://scenes/snowfall.gdshader
+res://scenes/tree_collision.gd
+res://player/player.tscn

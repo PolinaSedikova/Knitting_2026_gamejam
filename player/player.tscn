@@ -4,8 +4,8 @@
 [ext_resource type="SpriteFrames" uid="uid://dnsdqq6je7x0v" path="res://player/player_frames.tres" id="2_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
-radius = 6.0
-height = 16.0
+radius = 3.9998188
+height = 35.999367
 
 [node name="Player" type="CharacterBody2D" unique_id=94250272 groups=["player"]]
 motion_mode = 1
@@ -21,11 +21,12 @@ animation = &"idle_right"
 autoplay = "idle_down"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=711204307]
-position = Vector2(-1, -10)
+position = Vector2(0, -23)
+rotation = -0.0059412755
 shape = SubResource("CapsuleShape2D_body")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2130251399]
-position = Vector2(0, -16)
+position = Vector2(0, -12)
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0

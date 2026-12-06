@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://36a5wn15yfu1" path="res://scenes/interaction_ui.gd" id="5_ui"]
 [ext_resource type="Texture2D" uid="uid://co4vhkwxwshp5" path="res://assets/background/tree_7.png" id="5_w3o6u"]
 [ext_resource type="Texture2D" uid="uid://oj84pmhi2i2j" path="res://assets/background/tree_3.png" id="6_arp2o"]
-[ext_resource type="PackedScene" uid="uid://b43u7yc6e2liy" path="res://scenes/main_menu.tscn" id="6_menu"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu.tscn" id="6_menu"]
 [ext_resource type="Script" uid="uid://c7la62uwqlq23" path="res://scenes/spinning_board.gd" id="7_spinning_board"]
 [ext_resource type="Texture2D" uid="uid://cojgbxvun2t8i" path="res://assets/interactables/baba_morena_koch1.png" id="10_baba1"]
 [ext_resource type="Texture2D" uid="uid://bokgretseb60m" path="res://assets/interactables/baba_morena_koch2.png" id="11_baba2"]
@@ -34,8 +34,9 @@
 [ext_resource type="Texture2D" uid="uid://0hfuooqcpfnh" path="res://assets/interactables/log2.png" id="26_v3why"]
 [ext_resource type="Texture2D" uid="uid://df0g52d10tcvg" path="res://assets/interactables/log3.png" id="27_asl66"]
 [ext_resource type="PackedScene" path="res://scenes/ending.tscn" id="28_ending"]
-[ext_resource type="Script" uid="uid://c6cgc7s3m7k8c" path="res://scenes/typewriter_label.gd" id="29_typewriter"]
+[ext_resource type="Script" path="res://scenes/typewriter_label.gd" id="29_typewriter"]
 [ext_resource type="Script" uid="uid://cel4bic2v0kqe" path="res://scenes/audio.gd" id="30_audio"]
+[ext_resource type="Script" uid="uid://kbfb5d1dg6xm" path="res://scenes/tree_collision.gd" id="31_tree_collision"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spring_forest"]
 resource_local_to_scene = true
@@ -55,7 +56,10 @@ shader_parameter/wave_radius = 0.0
 shader_parameter/wave_highlight = 0.0
 shader_parameter/wave_finished = false
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_v3why"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spinning_wheel"]
+size = Vector2(56, 35)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q4oe8"]
 resource_local_to_scene = true
 radius = 149.28162
 
@@ -63,10 +67,10 @@ radius = 149.28162
 size = Vector2(853, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
-size = Vector2(59, 1479)
+size = Vector2(59, 1189.3636)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_spinning_wheel"]
-size = Vector2(56, 35)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_wall_h"]
+points = PackedVector2Array(-426.5, -12, 426.5, -12, 426.5, 12, -426.5, 12)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gur6y"]
 load_path = "res://.godot/imported/baba_morena_koch5.png-a54f39a40bac6ee8e9fcc322d4170b67.ctex"
@@ -98,7 +102,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("17_baba8")
 }],
-"loop": 1,
+"loop": true,
 "name": &"baba",
 "speed": 2.0
 }]
@@ -201,12 +205,30 @@ expand_mode = 1
 [node name="Rabbit" parent="." unique_id=1511945520 instance=ExtResource("21_rabbit")]
 position = Vector2(172, -291)
 
+[node name="SpinningWheel" type="StaticBody2D" parent="." unique_id=2088022740 groups=["interactable"]]
+position = Vector2(8, -632)
+script = ExtResource("4_interactable")
+kind = "spinning"
+
+[node name="Shape" type="CollisionShape2D" parent="SpinningWheel" unique_id=720783015]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_spinning_wheel")
+
+[node name="TextureRect" type="TextureRect" parent="SpinningWheel" unique_id=575042788]
+offset_left = -42.0
+offset_top = -39.0
+offset_right = 29.841896
+offset_bottom = 25.0
+texture = ExtResource("13_kih21")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="Rabbit2" parent="." unique_id=348236355 instance=ExtResource("21_rabbit")]
 position = Vector2(-262, -127)
 
 [node name="ActivationRadius" parent="Rabbit2" index="0" unique_id=1100248969]
 position = Vector2(121, -26)
-shape = SubResource("CircleShape2D_v3why")
+shape = SubResource("CircleShape2D_q4oe8")
 
 [node name="Sprite" parent="Rabbit2" index="1" unique_id=66301092]
 position = Vector2(13.08, -7)
@@ -216,6 +238,7 @@ flip_h = true
 position = Vector2(-138, 96)
 
 [node name="BackgroundObjects" type="Node2D" parent="." unique_id=428100957]
+scale = Vector2(0.99910194, 1.0007788)
 
 [node name="Tree14" type="TextureRect" parent="BackgroundObjects" unique_id=608868092]
 offset_left = -406.0
@@ -842,7 +865,7 @@ stretch_mode = 5
 layout_mode = 0
 offset_left = 148.0
 offset_top = -38.0
-offset_right = 283.0
+offset_right = 280.0
 offset_bottom = 115.0
 mouse_filter = 2
 texture = ExtResource("2_8iemx")
@@ -1178,6 +1201,17 @@ texture = ExtResource("6_arp2o")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree23" unique_id=558585766]
+layout_mode = 0
+offset_left = -191.0
+offset_top = -96.0
+offset_right = -77.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Tree25" type="TextureRect" parent="BackgroundObjects" unique_id=1512501452]
 offset_left = -257.0
 offset_top = -364.0
@@ -1433,6 +1467,229 @@ texture = ExtResource("1_t1rx8")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20" unique_id=647028502]
+layout_mode = 0
+offset_left = -239.0
+offset_top = -894.0
+offset_right = -125.0
+offset_bottom = -780.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17" unique_id=1533068252]
+layout_mode = 0
+offset_left = 40.000004
+offset_top = -48.000004
+offset_right = 154.0
+offset_bottom = 66.0
+scale = Vector2(1.208521, 1.1794311)
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17" unique_id=886609814]
+layout_mode = 0
+offset_left = -52.95729
+offset_top = -33.914635
+offset_right = 61.04271
+offset_bottom = 80.085365
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17" unique_id=1621491210]
+layout_mode = 0
+offset_left = 165.49155
+offset_top = 54.263474
+offset_right = 279.49155
+offset_bottom = 168.26347
+scale = Vector2(1.0854747, 1.1136177)
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17" unique_id=1041101956]
+layout_mode = 0
+offset_left = -67.08244
+offset_top = -6.090904
+offset_right = 46.917557
+offset_bottom = 107.909096
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=170919395]
+layout_mode = 0
+offset_left = 30.49202
+offset_top = 30.454483
+offset_right = 144.49202
+offset_bottom = 144.45448
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=566230667]
+layout_mode = 0
+offset_left = 60.98404
+offset_top = 12.181786
+offset_right = 174.98404
+offset_bottom = 126.181786
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=652548875]
+layout_mode = 0
+offset_left = -262.23132
+offset_top = 12.181786
+offset_right = -148.23132
+offset_bottom = 126.181786
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1152844979]
+layout_mode = 0
+offset_left = -18.295197
+offset_top = -85.272575
+offset_right = 95.7048
+offset_bottom = 28.727425
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=373814083]
+layout_mode = 0
+offset_left = 54.885635
+offset_top = -30.45449
+offset_right = 168.88564
+offset_bottom = 83.54551
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1370416512]
+layout_mode = 0
+offset_left = -164.65688
+offset_top = 73.090805
+offset_right = -50.656876
+offset_bottom = 187.0908
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=649215502]
+layout_mode = 0
+offset_left = 24.393616
+offset_top = -42.636337
+offset_right = 138.39362
+offset_bottom = 71.36366
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1126609928]
+layout_mode = 0
+offset_left = 48.78723
+offset_top = -12.181801
+offset_right = 162.78723
+offset_bottom = 101.8182
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1615584062]
+layout_mode = 0
+offset_left = -12.196823
+offset_top = 85.27261
+offset_right = 101.80318
+offset_bottom = 199.27261
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=818369361]
+layout_mode = 0
+offset_left = -30.492004
+offset_top = 6.090843
+offset_right = 83.507996
+offset_bottom = 120.09084
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=709898249]
+layout_mode = 0
+offset_left = -48.787216
+offset_top = 42.636276
+offset_right = 65.21278
+offset_bottom = 156.63628
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1442223355]
+layout_mode = 0
+offset_left = 30.49202
+offset_top = -30.45449
+offset_right = 144.49202
+offset_bottom = 83.54551
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1443688349]
+layout_mode = 0
+offset_left = 79.279236
+offset_top = 115.72705
+offset_right = 193.27924
+offset_bottom = 229.72705
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1183169440]
+layout_mode = 0
+offset_left = 54.88562
+offset_top = 395.90836
+offset_right = 168.88562
+offset_bottom = 509.90836
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree16/Tree20/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1225635011]
+layout_mode = 0
+offset_left = 182.95209
+offset_top = -42.636288
+offset_right = 296.9521
+offset_bottom = 71.36371
+scale = Vector2(1.243937, 1)
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Tree20" type="TextureRect" parent="BackgroundObjects" unique_id=110632961]
 offset_left = 11.0
 offset_top = 101.0
@@ -1444,6 +1701,17 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Tree17" type="TextureRect" parent="BackgroundObjects" unique_id=182194146]
+offset_left = -191.0
+offset_top = -96.0
+offset_right = -77.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree17" unique_id=1634708478]
+layout_mode = 0
 offset_left = -191.0
 offset_top = -96.0
 offset_right = -77.0
@@ -1918,6 +2186,149 @@ texture = ExtResource("2_8iemx")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Tree32" type="TextureRect" parent="BackgroundObjects" unique_id=1682050139]
+offset_left = -191.0
+offset_top = -96.0
+offset_right = -77.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree39" type="TextureRect" parent="BackgroundObjects" unique_id=598904375]
+offset_left = 240.0
+offset_top = -264.0
+offset_right = 354.0
+offset_bottom = -150.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39" unique_id=1371505709]
+layout_mode = 0
+offset_top = -104.0
+offset_right = 114.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17" unique_id=780109455]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 154.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17" unique_id=165957635]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 64.0
+offset_right = 106.0
+offset_bottom = 178.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17" unique_id=248625765]
+layout_mode = 0
+offset_left = -136.0
+offset_top = -136.0
+offset_right = -22.0
+offset_bottom = -22.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17" unique_id=1140231950]
+layout_mode = 0
+offset_left = -232.0
+offset_top = 48.0
+offset_right = -118.0
+offset_bottom = 162.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=2134884218]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -24.0
+offset_right = 162.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=2125120652]
+layout_mode = 0
+offset_left = -32.0
+offset_top = -24.0
+offset_right = 82.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=703794840]
+layout_mode = 0
+offset_left = -192.0
+offset_top = -264.0
+offset_right = -78.0
+offset_bottom = -150.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1535605949]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -8.0
+offset_right = 194.0
+offset_bottom = 106.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1219871700]
+layout_mode = 0
+offset_left = 272.0
+offset_top = -40.0
+offset_right = 386.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree39/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17/Tree17" unique_id=1344931178]
+layout_mode = 0
+offset_left = -191.0
+offset_top = -96.0
+offset_right = -77.0
+offset_bottom = 18.0
+scale = Vector2(1.5403408, 1.269636)
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TreeCollision" type="Node2D" parent="." unique_id=78267015]
+script = ExtResource("31_tree_collision")
+
 [node name="SpringWave" type="Node2D" parent="." unique_id=981601448]
 modulate = Color(1, 1, 1, 0)
 script = ExtResource("18_spring_wave")
@@ -1935,7 +2346,7 @@ texture = ExtResource("20_spring_flowers")
 flip_h = true
 
 [node name="FlowersAtTurn" type="Sprite2D" parent="SpringWave" unique_id=599881957]
-position = Vector2(-82, -513)
+position = Vector2(-80, -512)
 rotation = 0.09
 scale = Vector2(0.23, 0.23)
 texture = ExtResource("20_spring_flowers")
@@ -1953,6 +2364,9 @@ texture = ExtResource("20_spring_flowers")
 flip_h = true
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=2110439674]
+collision_layer = 3
+collision_mask = 3
+collision_priority = 5.0
 
 [node name="Top" type="CollisionShape2D" parent="Walls" unique_id=857631134]
 position = Vector2(13, -727)
@@ -1963,30 +2377,140 @@ position = Vector2(-26.5, 179)
 shape = SubResource("RectangleShape2D_wall_h")
 
 [node name="Left" type="CollisionShape2D" parent="Walls" unique_id=633691982]
-position = Vector2(-438, -190)
+position = Vector2(-296, -192)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Left" type="CollisionShape2D" parent="Walls/Left" unique_id=724397216]
+position = Vector2(-336, 168)
+rotation = 1.58968
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Left" type="CollisionShape2D" parent="Walls/Left/Left" unique_id=974642593]
+position = Vector2(-31.858429, -839.5482)
+rotation = 1.5715517
+scale = Vector2(1.0793358, 0.043765184)
+skew = 0.44036305
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Left" type="CollisionShape2D" parent="Walls/Left/Left/Left" unique_id=1615759512]
+position = Vector2(-31.858429, -839.5482)
+rotation = 1.5715517
+scale = Vector2(1.0793358, 0.043765184)
+skew = 0.44036305
 shape = SubResource("RectangleShape2D_wall_v")
 
 [node name="Right" type="CollisionShape2D" parent="Walls" unique_id=891347647]
-position = Vector2(412, -374)
+position = Vector2(368, -320)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="SpinningWheel" type="StaticBody2D" parent="." unique_id=2088022740 groups=["interactable"]]
-position = Vector2(8, -630)
-script = ExtResource("4_interactable")
-kind = "spinning"
+[node name="Right" type="CollisionShape2D" parent="Walls/Right" unique_id=1718972154]
+position = Vector2(-56, 304)
+shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Shape" type="CollisionShape2D" parent="SpinningWheel" unique_id=720783015]
-position = Vector2(-2, -1.5)
-shape = SubResource("RectangleShape2D_spinning_wheel")
+[node name="Bottom2" type="CollisionShape2D" parent="Walls" unique_id=1657203440]
+position = Vector2(-352, -143.99998)
+rotation = -0.44687343
+scale = Vector2(0.9921496, 0.96810937)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
 
-[node name="TextureRect" type="TextureRect" parent="SpinningWheel" unique_id=575042788]
-offset_left = -42.0
-offset_top = -39.0
-offset_right = 29.841896
-offset_bottom = 25.0
-texture = ExtResource("13_kih21")
-expand_mode = 1
-metadata/_edit_use_anchors_ = true
+[node name="Bottom3" type="CollisionShape2D" parent="Walls" unique_id=1154138096]
+position = Vector2(-359.99997, -536)
+rotation = 0.4809822
+scale = Vector2(0.9852107, 1.5215895)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom4" type="CollisionShape2D" parent="Walls" unique_id=1162255471]
+position = Vector2(296.00003, -368.00003)
+rotation = -0.022610456
+scale = Vector2(0.269224, 2.1553257)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls" unique_id=1854059562]
+position = Vector2(224.00002, -584)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls/Bottom5" unique_id=2023447142]
+position = Vector2(95.16237, -512.38715)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom6" type="CollisionShape2D" parent="Walls/Bottom5" unique_id=1956334622]
+position = Vector2(224, -576)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls/Bottom5/Bottom6" unique_id=744564912]
+position = Vector2(95.16237, -512.38715)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom7" type="CollisionShape2D" parent="Walls" unique_id=519058344]
+position = Vector2(48, -440.00006)
+rotation = 1.576919
+scale = Vector2(0.06169218, 1.5558276)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls/Bottom7" unique_id=996420941]
+position = Vector2(95.16237, -512.38715)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom8" type="CollisionShape2D" parent="Walls" unique_id=707287047]
+position = Vector2(-128, -504.00006)
+rotation = 1.576919
+scale = Vector2(0.06169218, 1.5558276)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls/Bottom8" unique_id=28190431]
+position = Vector2(95.16237, -512.38715)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom9" type="CollisionShape2D" parent="Walls" unique_id=340056891]
+position = Vector2(-128, -632)
+rotation = 1.576919
+scale = Vector2(0.06169218, 1.5558276)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls/Bottom9" unique_id=1987824726]
+position = Vector2(95.16237, -512.38715)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom10" type="CollisionShape2D" parent="Walls" unique_id=692596446]
+position = Vector2(-80, -664)
+rotation = 1.576919
+scale = Vector2(0.06169218, 1.5558276)
+skew = -0.032624125
+shape = SubResource("ConvexPolygonShape2D_wall_h")
+
+[node name="Bottom5" type="CollisionShape2D" parent="Walls/Bottom10" unique_id=134102455]
+position = Vector2(95.16237, -512.38715)
+rotation = 1.1903145
+scale = Vector2(0.5811918, 2.1553257)
+skew = -0.032624125
+shape = SubResource("RectangleShape2D_wall_h")
 
 [node name="granma" type="StaticBody2D" parent="." unique_id=670508551 groups=["interactable"]]
 position = Vector2(-60, -438)
@@ -2061,11 +2585,12 @@ shape = SubResource("RectangleShape2D_log")
 script = ExtResource("30_audio")
 
 [node name="Snow" type="ColorRect" parent="." unique_id=485770860]
+visible = false
 material = SubResource("ShaderMaterial_snowfall")
-offset_left = -626.0
-offset_top = -1070.0
-offset_right = 823.0
-offset_bottom = 592.0
+offset_left = -479.0
+offset_top = -1064.0
+offset_right = 970.0
+offset_bottom = 598.0
 mouse_filter = 2
 
 [node name="InteractionUI" type="CanvasLayer" parent="." unique_id=226550832]
