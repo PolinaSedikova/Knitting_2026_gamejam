@@ -4,24 +4,44 @@ extends Control
 signal close_requested
 signal layer_completed(layer_number: int)
 
-const LAYERS := [
-	[Vector2(210, 150), Vector2(328, 132), Vector2(510, 128), Vector2(320, 290), Vector2(612, 266)],
-	[Vector2(175, 240), Vector2(290, 155), Vector2(428, 260), Vector2(548, 152), Vector2(630, 304)],
-	[Vector2(145, 157), Vector2(258, 274), Vector2(363, 135), Vector2(435, 318), Vector2(540, 205), Vector2(672, 147)],
+const SUN := [
+	Vector2(360, 193), Vector2(412, 221), Vector2(412, 277),
+	Vector2(360, 305), Vector2(308, 277), Vector2(308, 221),
 ]
+const PETALS := [
+	[Vector2(225, 156), Vector2(270, 162), Vector2(296, 196), Vector2(250, 190)],
+	[Vector2(495, 156), Vector2(470, 190), Vector2(424, 196), Vector2(450, 162)],
+	[Vector2(495, 342), Vector2(450, 336), Vector2(424, 302), Vector2(470, 308)],
+	[Vector2(225, 342), Vector2(250, 308), Vector2(296, 302), Vector2(270, 336)],
+]
+const BORDER := [
+	Vector2(192, 129), Vector2(528, 129), Vector2(560, 161), Vector2(560, 337),
+	Vector2(528, 369), Vector2(192, 369), Vector2(160, 337), Vector2(160, 161),
+]
+const LAYERS := [[SUN], PETALS, [BORDER]]
+const LAYER_NAMES := ["Солнце", "Лепестки", "Рамка"]
+const LAYER_GOALS := ["Обведите солнце", "Обведите лепесток %d из %d", "Обведите внешнюю рамку"]
+const GOLD := Color("d89e4a")
+const CREAM := Color("f8d48a")
+const RED := Color("993d4d")
+const BLUE := Color("4d6481")
 const NAIL_RADIUS := 13.0
 const WRAP_RADIUS := NAIL_RADIUS + 2.0
 const WRAP_SEGMENTS := 48
 const SPOOL_OUTLET := Vector2(734, 240)
-const NEEDLE_START := Vector2(554, 328)
+const NEEDLE_START := Vector2(634, 250)
 const NEEDLE_LENGTH := 34.0
 const GRAVITY := 900.0
 const MAX_POSE_STEP := 2.0
 const BOARD_MARGIN := Vector2(26, 64)
 const BOARD_END_MARGIN := Vector2(26, 50)
 const THREAD_COLOR := Color(0.64, 0.18, 0.24)
+const NEEDLE_TEXTURE := preload("res://assets/ui/niddle.png")
+## Видимые границы иглы внутри текстуры: остриё сверху, ушко снизу.
+const NEEDLE_ART := Rect2(110, 1, 36, 253)
 
 var _layer_index := 0
+var _contour_index := 0
 var _layer_finished := false
 var _message_time := 0.0
 var _tip := NEEDLE_START
@@ -35,7 +55,7 @@ var _nail_rims: Array[PackedVector2Array] = []
 var _lit_nails: Array[bool] = []
 
 @onready var _title: Label = $Title
-@onready var _hint: Label = $Hint
+@onready var _hint: TypewriterLabel = $Hint
 @onready var _controls_hint: String = _hint.text
 
 
@@ -43,26 +63,36 @@ func _ready() -> void:
 	_load_layer()
 
 
-func prepare_layer() -> bool:
+func prepare_layer() -> void:
 	if not _layer_finished:
-		return true
+		_hint.type_text(_hint.text)
+		return
 	if _layer_index + 1 == LAYERS.size():
-		return false
+		_message_time = 0.0
+		_hint.type_text("Рисунок готов! Esc — закрыть")
+		return
 	_layer_index += 1
 	_load_layer()
-	return true
 
 
 func _load_layer() -> void:
 	_layer_finished = false
 	_message_time = 0.0
+	_contour_index = 0
+	_title.text = "Прялка — слой %d из %d: %s" % [
+		_layer_index + 1, LAYERS.size(), LAYER_NAMES[_layer_index]
+	]
+	_load_contour()
+
+
+func _load_contour() -> void:
 	_tip = NEEDLE_START
 	_eye = _tip + Vector2.DOWN * NEEDLE_LENGTH
 	_tip_velocity = Vector2.ZERO
 	_needle_angle = 0.0
 	_angular_velocity = 0.0
 	_thread = PackedVector2Array([SPOOL_OUTLET, _eye])
-	_nails = PackedVector2Array(LAYERS[_layer_index])
+	_nails = PackedVector2Array(LAYERS[_layer_index][_contour_index])
 	_lit_nails.resize(_nails.size())
 	_lit_nails.fill(false)
 	_nail_rims.clear()
@@ -72,8 +102,10 @@ func _load_layer() -> void:
 			var angle := TAU * index / WRAP_SEGMENTS
 			rim.append(nail + Vector2.from_angle(angle) * WRAP_RADIUS)
 		_nail_rims.append(rim)
-	_title.text = "Прялка — слой %d из %d" % [_layer_index + 1, LAYERS.size()]
-	_hint.text = _controls_hint
+	var goal: String = LAYER_GOALS[_layer_index]
+	if _layer_index == 1:
+		goal = goal % [_contour_index + 1, PETALS.size()]
+	_hint.type_text("%s\n%s" % [goal, _controls_hint])
 	queue_redraw()
 
 
@@ -81,9 +113,10 @@ func _physics_process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
 	if _layer_finished:
-		_message_time -= delta
-		if _message_time <= 0.0:
-			close_requested.emit()
+		if _message_time > 0.0:
+			_message_time -= delta
+			if _message_time <= 0.0:
+				close_requested.emit()
 		return
 	var previous_tip := _tip
 	var previous_eye := _eye
@@ -109,14 +142,16 @@ func _update_lit_nails() -> void:
 				break
 		_lit_nails[index] = touching
 		all_lit = all_lit and touching
-	if all_lit:
-		_layer_finished = true
-		_message_time = 2.5
-		if _layer_index + 1 < LAYERS.size():
-			_hint.text = "Слой готов! Можно приступать к следующему слою."
-		else:
-			_hint.text = "Все слои готовы!"
-		layer_completed.emit(_layer_index + 1)
+	if not all_lit:
+		return
+	if _contour_index + 1 < LAYERS[_layer_index].size():
+		_contour_index += 1
+		_load_contour()
+		return
+	_layer_finished = true
+	_message_time = 2.5
+	_hint.type_text("Слой готов!" if _layer_index + 1 < LAYERS.size() else "Рисунок готов!")
+	layer_completed.emit(_layer_index + 1)
 
 
 func _move_needle(motion: Vector2) -> void:
@@ -220,7 +255,41 @@ func _inside_corner(point: Vector2, start: Vector2, bend: Vector2, end: Vector2,
 	return first_side >= -0.001 and second_side >= -0.001 and closing_side > 0.001
 
 
+func _draw_pattern() -> void:
+	if _layer_index > 0 or _layer_finished:
+		var sun := PackedVector2Array(SUN)
+		draw_colored_polygon(sun, GOLD)
+		sun.append(sun[0])
+		draw_polyline(sun, RED, 2.0, true)
+		var center := Vector2(360, 249)
+		draw_arc(center, 33.0, 0.0, TAU, 48, CREAM, 2.0, true)
+		draw_circle(center, 20.0, CREAM, true, -1.0, true)
+
+	var filled_petals := 0
+	if _layer_index > 1:
+		filled_petals = PETALS.size()
+	elif _layer_index == 1:
+		filled_petals = _contour_index + int(_layer_finished)
+	for index in filled_petals:
+		var petal := PackedVector2Array(PETALS[index])
+		var color := RED if index % 2 == 0 else BLUE
+		draw_colored_polygon(petal, color)
+		draw_line(petal[0].lerp(petal[2], 0.18), petal[0].lerp(petal[2], 0.82), CREAM, 1.6, true)
+
+	if _layer_index == 2 and _layer_finished:
+		var border := PackedVector2Array(BORDER)
+		border.append(border[0])
+		draw_polyline(border, RED, 10.0, true)
+		draw_polyline(border, GOLD, 2.0, true)
+
+
 func _draw() -> void:
+	_draw_pattern()
+	if _layer_finished or _nails.is_empty():
+		return
+	for index in _nails.size():
+		var next := (index + 1) % _nails.size()
+		draw_dashed_line(_nails[index], _nails[next], Color(0.36, 0.22, 0.18, 0.45), 2.0, 6.0, true, true)
 	draw_polyline(_thread, THREAD_COLOR, 3.0, true)
 
 	for index in range(_nails.size()):
@@ -233,9 +302,9 @@ func _draw() -> void:
 		draw_circle(nail, NAIL_RADIUS - 3.0, head_color, true, -1.0, true)
 		draw_circle(nail + Vector2(-3, -4), 3.0, Color(0.76, 0.78, 0.80), true, -1.0, true)
 
-	var steel := Color(0.38, 0.42, 0.48)
+	var needle_scale := NEEDLE_LENGTH / NEEDLE_ART.size.y
 	var axis := (_eye - _tip).normalized()
-	var shaft_end := _eye - axis * 4.0
-	var half_width := axis.orthogonal() * 3.0
-	draw_colored_polygon(PackedVector2Array([_tip, shaft_end + half_width, shaft_end - half_width]), steel)
-	draw_circle(_eye, 4.0, steel, false, 2.0, true)
+	var tip_in_texture := Vector2(NEEDLE_ART.get_center().x, NEEDLE_ART.position.y)
+	draw_set_transform(_tip, axis.angle() - PI * 0.5, Vector2.ONE * needle_scale)
+	draw_texture(NEEDLE_TEXTURE, -tip_in_texture)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

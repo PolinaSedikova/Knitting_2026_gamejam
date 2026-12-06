@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+[ext_resource type="FontFile" uid="uid://d3wtktog1xk3o" path="res://assets/ui/behance-69a4628e5738b.otf" id="1_game_font"]
+
+[resource]
+default_font = ExtResource("1_game_font")

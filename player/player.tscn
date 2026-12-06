@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
 radius = 6.0
-height = 20.0
+height = 16.0
 
 [node name="Player" type="CharacterBody2D" unique_id=94250272 groups=["player"]]
 motion_mode = 1
@@ -21,7 +21,7 @@ animation = &"idle_right"
 autoplay = "idle_down"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=711204307]
-position = Vector2(0, -12)
+position = Vector2(-1, -10)
 shape = SubResource("CapsuleShape2D_body")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2130251399]

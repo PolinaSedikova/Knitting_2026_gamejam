@@ -129,6 +129,7 @@ monitorable = false
 script = ExtResource("1_script")
 
 [node name="ActivationRadius" type="CollisionShape2D" parent="." unique_id=1100248969]
+position = Vector2(24, 80)
 shape = SubResource("CircleShape2D_activation")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=66301092]

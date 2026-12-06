@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" uid="uid://28evfcr6apu7" path="res://assets/ui/dialog_window.png" id="1_frame"]
+[ext_resource type="Script" uid="uid://c6cgc7s3m7k8c" path="res://scenes/typewriter_label.gd" id="2_typewriter"]
 
 [node name="DialogMessage" type="AspectRatioContainer"]
 anchor_top = 1.0
@@ -38,7 +39,8 @@ theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-max_lines_visible = 2
+max_lines_visible = 3
+script = ExtResource("2_typewriter")
 
 [node name="Hint" type="Label" parent="Frame/Content"]
 visible = false

@@ -13,14 +13,13 @@
 [ext_resource type="Script" uid="uid://36a5wn15yfu1" path="res://scenes/interaction_ui.gd" id="5_ui"]
 [ext_resource type="Texture2D" uid="uid://co4vhkwxwshp5" path="res://assets/background/tree_7.png" id="5_w3o6u"]
 [ext_resource type="Texture2D" uid="uid://oj84pmhi2i2j" path="res://assets/background/tree_3.png" id="6_arp2o"]
-[ext_resource type="PackedScene" path="res://scenes/main_menu.tscn" id="6_menu"]
+[ext_resource type="PackedScene" uid="uid://b43u7yc6e2liy" path="res://scenes/main_menu.tscn" id="6_menu"]
 [ext_resource type="Script" uid="uid://c7la62uwqlq23" path="res://scenes/spinning_board.gd" id="7_spinning_board"]
 [ext_resource type="Texture2D" uid="uid://cojgbxvun2t8i" path="res://assets/interactables/baba_morena_koch1.png" id="10_baba1"]
 [ext_resource type="Texture2D" uid="uid://bokgretseb60m" path="res://assets/interactables/baba_morena_koch2.png" id="11_baba2"]
 [ext_resource type="Texture2D" uid="uid://c0bcjkta4yvtd" path="res://assets/interactables/baba_morena_koch3.png" id="12_baba3"]
 [ext_resource type="Texture2D" uid="uid://wgw6b8qdmxe5" path="res://assets/interactables/baba_morena_koch4.png" id="13_baba4"]
 [ext_resource type="Texture2D" uid="uid://b4biy3wyuah83" path="res://assets/interactables/knitting_machine.png" id="13_kih21"]
-[ext_resource type="Texture2D" uid="uid://bie5wspbtmrxo" path="res://assets/interactables/baba_morena_koch5.png" id="14_baba5"]
 [ext_resource type="Texture2D" uid="uid://bw7uouvlxdcvc" path="res://assets/interactables/baba_morena_koch6.png" id="15_baba6"]
 [ext_resource type="Texture2D" uid="uid://ckric80hwbnlm" path="res://assets/interactables/baba_morena_koch7.png" id="16_baba7"]
 [ext_resource type="Texture2D" uid="uid://bnbh81cukjnvi" path="res://assets/interactables/baba_morena_koch8.png" id="17_baba8"]
@@ -32,6 +31,10 @@
 [ext_resource type="Shader" uid="uid://cyviei1ljuvku" path="res://scenes/snowfall.gdshader" id="23_snowfall"]
 [ext_resource type="Texture2D" uid="uid://cra0l54lq0d0d" path="res://assets/interactables/log.png" id="24_log"]
 [ext_resource type="PackedScene" path="res://scenes/dialog_message.tscn" id="25_dialog_message"]
+[ext_resource type="Texture2D" uid="uid://0hfuooqcpfnh" path="res://assets/interactables/log2.png" id="26_v3why"]
+[ext_resource type="Texture2D" uid="uid://df0g52d10tcvg" path="res://assets/interactables/log3.png" id="27_asl66"]
+[ext_resource type="PackedScene" path="res://scenes/ending.tscn" id="28_ending"]
+[ext_resource type="Script" uid="uid://c6cgc7s3m7k8c" path="res://scenes/typewriter_label.gd" id="29_typewriter"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spring_forest"]
 resource_local_to_scene = true
@@ -40,6 +43,7 @@ shader_parameter/is_ground = false
 shader_parameter/wave_origin = Vector2(0, 0)
 shader_parameter/wave_radius = 0.0
 shader_parameter/wave_highlight = 0.0
+shader_parameter/wave_finished = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spring_ground"]
 resource_local_to_scene = true
@@ -48,10 +52,11 @@ shader_parameter/is_ground = true
 shader_parameter/wave_origin = Vector2(0, 0)
 shader_parameter/wave_radius = 0.0
 shader_parameter/wave_highlight = 0.0
+shader_parameter/wave_finished = false
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_kih21"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_v3why"]
 resource_local_to_scene = true
-radius = 137.36447
+radius = 149.28162
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(853, 24)
@@ -62,8 +67,8 @@ size = Vector2(59, 1479)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spinning_wheel"]
 size = Vector2(56, 35)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
-size = Vector2(42, 16)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gur6y"]
+load_path = "res://.godot/imported/baba_morena_koch5.png-a54f39a40bac6ee8e9fcc322d4170b67.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_villager"]
 animations = [{
@@ -81,7 +86,7 @@ animations = [{
 "texture": ExtResource("13_baba4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_baba5")
+"texture": SubResource("CompressedTexture2D_gur6y")
 }, {
 "duration": 1.0,
 "texture": ExtResource("15_baba6")
@@ -99,6 +104,9 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
 radius = 19.646883
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
+size = Vector2(11.938202, 11.988268)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_snowfall"]
 shader = ExtResource("23_snowfall")
@@ -141,10 +149,10 @@ color = Color(0, 0.37534875, 0.7344054, 1)
 
 [node name="Ground" type="ColorRect" parent="." unique_id=54698927]
 material = SubResource("ShaderMaterial_spring_ground")
-offset_left = -425.0
-offset_top = -966.0
-offset_right = 375.0
-offset_bottom = 202.0
+offset_left = -467.0
+offset_top = -995.0
+offset_right = 333.0
+offset_bottom = 173.0
 color = Color(0.99215686, 0.99607843, 0.99607843, 1)
 
 [node name="ground" type="Node2D" parent="." unique_id=1518779019]
@@ -190,17 +198,21 @@ texture = ExtResource("3_7agi7")
 expand_mode = 1
 
 [node name="Rabbit" parent="." unique_id=1511945520 instance=ExtResource("21_rabbit")]
-position = Vector2(172, -299)
+position = Vector2(172, -291)
 
 [node name="Rabbit2" parent="." unique_id=348236355 instance=ExtResource("21_rabbit")]
 position = Vector2(-262, -127)
 
 [node name="ActivationRadius" parent="Rabbit2" index="0" unique_id=1100248969]
-shape = SubResource("CircleShape2D_kih21")
+position = Vector2(121, -26)
+shape = SubResource("CircleShape2D_v3why")
 
 [node name="Sprite" parent="Rabbit2" index="1" unique_id=66301092]
 position = Vector2(13.08, -7)
 flip_h = true
+
+[node name="Player" parent="." unique_id=58331534 instance=ExtResource("1_player")]
+position = Vector2(-138, 96)
 
 [node name="BackgroundObjects" type="Node2D" parent="." unique_id=428100957]
 
@@ -1975,12 +1987,12 @@ texture = ExtResource("13_kih21")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Villager" type="StaticBody2D" parent="." unique_id=670508551 groups=["interactable"]]
+[node name="granma" type="StaticBody2D" parent="." unique_id=670508551 groups=["interactable"]]
 position = Vector2(-60, -438)
 script = ExtResource("4_interactable")
-text = "Привет! Прялка стоит чуть дальше, на севере."
+text = "На улице такая мерзлота а эта старушка мирно сопит в своем креслице, странно"
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Villager" unique_id=1705828550]
+[node name="Sprite" type="AnimatedSprite2D" parent="granma" unique_id=1705828550]
 texture_filter = 2
 position = Vector2(-3.999999, 0.99999905)
 scale = Vector2(0.13401787, 0.13401787)
@@ -1989,49 +2001,64 @@ animation = &"baba"
 autoplay = "baba"
 offset = Vector2(0, -258)
 
-[node name="Shape" type="CollisionShape2D" parent="Villager" unique_id=132854421]
+[node name="Shape" type="CollisionShape2D" parent="granma" unique_id=132854421]
 position = Vector2(-6, -29)
 shape = SubResource("CircleShape2D_npc")
 
-[node name="RemovableLog" type="StaticBody2D" parent="." groups=["interactable"]]
-position = Vector2(-80, 42)
+[node name="RemovableLog" type="StaticBody2D" parent="." unique_id=1068124991 groups=["interactable"]]
+position = Vector2(209, 120)
 script = ExtResource("4_interactable")
 kind = "disappear"
 
-[node name="Sprite" type="Sprite2D" parent="RemovableLog"]
-position = Vector2(0, -8)
-scale = Vector2(0.25, 0.25)
+[node name="Sprite" type="Sprite2D" parent="RemovableLog" unique_id=555256527]
 texture_filter = 2
+position = Vector2(21, -29)
+scale = Vector2(0.1015625, 0.09648437)
 texture = ExtResource("24_log")
 
-[node name="Shape" type="CollisionShape2D" parent="RemovableLog"]
-position = Vector2(0, -6)
-rotation = 0.75
+[node name="Shape" type="CollisionShape2D" parent="RemovableLog" unique_id=1226070997]
+position = Vector2(21, -28.5)
+rotation = 0.75000006
 shape = SubResource("RectangleShape2D_log")
 
-[node name="Player" parent="." unique_id=58331534 instance=ExtResource("1_player")]
-position = Vector2(-138, 96)
+[node name="RemovableLog3" type="StaticBody2D" parent="." unique_id=1798104078 groups=["interactable"]]
+position = Vector2(-242, 75)
+script = ExtResource("4_interactable")
+kind = "disappear"
+
+[node name="Sprite" type="Sprite2D" parent="RemovableLog3" unique_id=1483190387]
+texture_filter = 2
+position = Vector2(21, -29)
+scale = Vector2(0.1015625, 0.09648437)
+texture = ExtResource("26_v3why")
+
+[node name="Shape" type="CollisionShape2D" parent="RemovableLog3" unique_id=496245398]
+position = Vector2(19.718292, -29.454613)
+rotation = 0.75000006
+shape = SubResource("RectangleShape2D_log")
+
+[node name="RemovableLog2" type="StaticBody2D" parent="." unique_id=659530288 groups=["interactable"]]
+position = Vector2(-131, -100)
+script = ExtResource("4_interactable")
+kind = "disappear"
+
+[node name="Sprite" type="Sprite2D" parent="RemovableLog2" unique_id=892917113]
+texture_filter = 2
+position = Vector2(18.999998, -30.174995)
+scale = Vector2(0.085937485, 0.08730471)
+texture = ExtResource("27_asl66")
+
+[node name="Shape" type="CollisionShape2D" parent="RemovableLog2" unique_id=2049439852]
+position = Vector2(18, -30)
+rotation = 0.75000006
+shape = SubResource("RectangleShape2D_log")
 
 [node name="Snow" type="ColorRect" parent="." unique_id=485770860]
 material = SubResource("ShaderMaterial_snowfall")
-offset_left = -4096.0
-offset_top = -4096.0
-offset_right = 4096.0
-offset_bottom = 4096.0
-mouse_filter = 2
-
-[node name="BookPrint" type="CanvasLayer" parent="." unique_id=892971800]
-
-[node name="WorldCapture" type="BackBufferCopy" parent="BookPrint" unique_id=1165981429]
-copy_mode = 2
-
-[node name="Screen" type="ColorRect" parent="BookPrint" unique_id=868536893]
-material = SubResource("ShaderMaterial_book_print")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -626.0
+offset_top = -1070.0
+offset_right = 823.0
+offset_bottom = 592.0
 mouse_filter = 2
 
 [node name="InteractionUI" type="CanvasLayer" parent="." unique_id=226550832]
@@ -2039,6 +2066,7 @@ layer = 2
 script = ExtResource("5_ui")
 
 [node name="Phrase" parent="InteractionUI" unique_id=1727681310 instance=ExtResource("25_dialog_message")]
+anchors_preset = 12
 
 [node name="Window" type="Control" parent="InteractionUI" unique_id=24775043]
 layout_mode = 3
@@ -2057,8 +2085,17 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="Panel" parent="InteractionUI/Window" unique_id=1414842631 instance=ExtResource("25_dialog_message")]
+layout_mode = 0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 228.0
 
 [node name="SpinningBoard" type="Control" parent="InteractionUI/Window" unique_id=867131196]
+texture_filter = 4
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -2131,9 +2168,28 @@ offset_bottom = 480.0
 text = "WASD / стрелки — вести иглу     Esc — закрыть"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("29_typewriter")
+
+[node name="Ending" parent="InteractionUI" unique_id=1862630910 instance=ExtResource("28_ending")]
 
 [node name="MainMenu" parent="." unique_id=884588523 instance=ExtResource("6_menu")]
 
+[node name="BookPrint" type="CanvasLayer" parent="." unique_id=892971800]
+layer = 11
+
+[node name="WorldCapture" type="BackBufferCopy" parent="BookPrint" unique_id=1165981429]
+copy_mode = 2
+
+[node name="Screen" type="ColorRect" parent="BookPrint" unique_id=868536893]
+material = SubResource("ShaderMaterial_book_print")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="spring_finished" from="SpringWave" to="InteractionUI" method="_on_spring_finished"]
 [connection signal="spinning_layer_closed" from="InteractionUI" to="SpringWave" method="_on_spinning_layer_closed"]
 
 [editable path="Rabbit2"]

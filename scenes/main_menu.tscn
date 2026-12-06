@@ -1,28 +1,32 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b43u7yc6e2liy"]
 
-[ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://gl7bqixhqgo6" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://daiom7whmefsx" path="res://assets/ui/snowflake.png" id="2_snowflake"]
 
-[node name="MainMenu" type="CanvasLayer"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1077670958]
 layer = 10
 script = ExtResource("1_menu")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=140834859]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Backdrop" type="ColorRect" parent="Root"]
-anchors_preset = 15
+[node name="Backdrop" type="ColorRect" parent="Root" unique_id=934358231]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.06, 0.07, 0.75)
 
-[node name="Panel" type="Panel" parent="Root"]
-anchors_preset = 8
+[node name="Panel" type="Panel" parent="Root" unique_id=204946359]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -34,8 +38,8 @@ offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Root/Panel"]
-anchors_preset = 15
+[node name="VBox" type="VBoxContainer" parent="Root/Panel" unique_id=1910732920]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 32.0
@@ -46,18 +50,51 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="Root/Panel/VBox"]
+[node name="Title" type="Label" parent="Root/Panel/VBox" unique_id=97763996]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Knitting"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 32
 
-[node name="Continue" type="Button" parent="Root/Panel/VBox"]
+[node name="Continue" type="Button" parent="Root/Panel/VBox" unique_id=1222044225]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.372549, 0.423529, 0.737255, 1)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Начать игру"
+flat = true
 
-[node name="Quit" type="Button" parent="Root/Panel/VBox"]
+[node name="Snowflake" type="TextureRect" parent="Root/Panel/VBox/Continue" unique_id=1610974388]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 4
+layout_mode = 0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("2_snowflake")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Quit" type="Button" parent="Root/Panel/VBox" unique_id=1587075672]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.372549, 0.423529, 0.737255, 1)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Выйти из игры"
+flat = true
+
+[node name="Snowflake" type="TextureRect" parent="Root/Panel/VBox/Quit" unique_id=566815408]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 4
+layout_mode = 0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("2_snowflake")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="pressed" from="Root/Panel/VBox/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Root/Panel/VBox/Quit" to="." method="_on_quit_pressed"]

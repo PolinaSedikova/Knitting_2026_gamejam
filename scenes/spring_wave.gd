@@ -1,5 +1,7 @@
 extends Node2D
 
+signal spring_finished
+
 const FIRST_RADIUS := 110.0
 const SECOND_RADIUS := 340.0
 const EDGE_MARGIN := 48.0
@@ -61,7 +63,14 @@ func _on_spinning_layer_closed(layer_number: int) -> void:
 	if layer_number == LAYER_DURATIONS.size():
 		_wave.parallel().tween_property(self, "modulate:a", 1.0, 0.85).set_delay(0.45)
 		_wave.parallel().tween_property(_snow, "modulate:a", 0.0, duration)
-		_wave.tween_callback(_snow.hide)
+		_wave.tween_callback(_finish_wave)
+
+
+func _finish_wave() -> void:
+	_ground_material.set_shader_parameter(&"wave_finished", true)
+	_forest_material.set_shader_parameter(&"wave_finished", true)
+	_snow.hide()
+	spring_finished.emit()
 
 
 func _set_wave_radius(radius: float, start: float, target: float) -> void:
