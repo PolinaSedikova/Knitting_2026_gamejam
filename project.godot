@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Knitting"
+config/name="Гобелен Морены"
 run/main_scene="res://scenes/level.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"

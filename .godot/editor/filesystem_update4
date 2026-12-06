@@ -1,4 +1,2 @@
-res://scenes/interactable.gd
-res://scenes/main_menu.gd
-res://scenes/rabbit.gd
-res://scenes/spinning_board.gd
+res://scenes/main_menu.tscn
+res://scenes/snowfall.gdshader

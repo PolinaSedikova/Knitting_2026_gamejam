@@ -325,9 +325,10 @@ func _draw() -> void:
 		draw_circle(nail, NAIL_RADIUS - 3.0, head_color, true, -1.0, true)
 		draw_circle(nail + Vector2(-3, -4), 3.0, Color(0.76, 0.78, 0.80), true, -1.0, true)
 
-	var needle_scale := NEEDLE_LENGTH / NEEDLE_ART.size.y
+	var needle_scale := 3.0 * NEEDLE_LENGTH / NEEDLE_ART.size.y
 	var axis := (_eye - _tip).normalized()
-	var tip_in_texture := Vector2(NEEDLE_ART.get_center().x, NEEDLE_ART.position.y)
-	draw_set_transform(_tip, axis.angle() - PI * 0.5, Vector2.ONE * needle_scale)
-	draw_texture(NEEDLE_TEXTURE, -tip_in_texture)
+	# Увеличиваем спрайт от ушка, чтобы нить оставалась на месте.
+	var eye_in_texture := Vector2(NEEDLE_ART.get_center().x, NEEDLE_ART.end.y)
+	draw_set_transform(_eye, axis.angle() - PI * 0.5, Vector2.ONE * needle_scale)
+	draw_texture(NEEDLE_TEXTURE, -eye_in_texture)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
