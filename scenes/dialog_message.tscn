@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://28evfcr6apu7" path="res://assets/ui/dialog_window.png" id="1_frame"]
+
+[node name="DialogMessage" type="AspectRatioContainer"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -242.0
+offset_right = -12.0
+offset_bottom = -14.0
+mouse_filter = 2
+ratio = 3.0
+alignment_vertical = 2
+
+[node name="Frame" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+
+[node name="Content" type="VBoxContainer" parent="Frame"]
+layout_mode = 1
+anchor_left = 0.195
+anchor_top = 0.3
+anchor_right = 0.805
+anchor_bottom = 0.72
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Text" type="Label" parent="Frame/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.075, 0.082, 0.063, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Hint" type="Label" parent="Frame/Content"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.26, 0.27, 0.24, 1)
+theme_override_font_sizes/font_size = 14
+text = "Esc — закрыть"
+horizontal_alignment = 1

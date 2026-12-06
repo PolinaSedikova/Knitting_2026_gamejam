@@ -2,45 +2,68 @@
 
 [ext_resource type="PackedScene" uid="uid://c2jai6dso5wj5" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Texture2D" uid="uid://b77shb4tvejyf" path="res://assets/background/tree_1.png" id="1_t1rx8"]
+[ext_resource type="Texture2D" uid="uid://dsivcmr6qakf7" path="res://assets/background/tree_40.png" id="2_3ies3"]
 [ext_resource type="Texture2D" uid="uid://ckkdej8exgmcb" path="res://assets/background/tree_2.png" id="2_8iemx"]
+[ext_resource type="Texture2D" uid="uid://c0uo7ftb8lb53" path="res://assets/background/tree_11.png" id="2_556r4"]
+[ext_resource type="Texture2D" uid="uid://sal131iv366" path="res://assets/background/tree_9.png" id="3_7agi7"]
 [ext_resource type="Texture2D" uid="uid://wgky6eeu8bej" path="res://assets/background/tree_6.png" id="3_64w2a"]
 [ext_resource type="Texture2D" uid="uid://dftjfyr0hh0et" path="res://assets/background/tree_5.png" id="4_fpun6"]
 [ext_resource type="Script" uid="uid://fph72vsbedu2" path="res://scenes/interactable.gd" id="4_interactable"]
+[ext_resource type="Texture2D" uid="uid://u1wl3i8f3uv8" path="res://assets/background/tree_8.png" id="4_kih21"]
 [ext_resource type="Script" uid="uid://36a5wn15yfu1" path="res://scenes/interaction_ui.gd" id="5_ui"]
-[ext_resource type="Texture2D" uid="uid://csl8m7dlchdr3" path="res://assets/background/tree_4.png" id="5_wc255"]
+[ext_resource type="Texture2D" uid="uid://co4vhkwxwshp5" path="res://assets/background/tree_7.png" id="5_w3o6u"]
 [ext_resource type="Texture2D" uid="uid://oj84pmhi2i2j" path="res://assets/background/tree_3.png" id="6_arp2o"]
 [ext_resource type="PackedScene" path="res://scenes/main_menu.tscn" id="6_menu"]
-[ext_resource type="Texture2D" uid="uid://c6f7qa7o8ypu" path="res://assets/interactables/baba_morena.png" id="7_5k0ak"]
-[ext_resource type="Texture2D" uid="uid://df0g52d10tcvg" path="res://assets/interactables/log3.png" id="7_fpun6"]
 [ext_resource type="Script" uid="uid://c7la62uwqlq23" path="res://scenes/spinning_board.gd" id="7_spinning_board"]
-[ext_resource type="Texture2D" uid="uid://cra0l54lq0d0d" path="res://assets/interactables/log.png" id="8_wc255"]
-[ext_resource type="Texture2D" uid="uid://0hfuooqcpfnh" path="res://assets/interactables/log2.png" id="9_arp2o"]
 [ext_resource type="Texture2D" uid="uid://cojgbxvun2t8i" path="res://assets/interactables/baba_morena_koch1.png" id="10_baba1"]
 [ext_resource type="Texture2D" uid="uid://bokgretseb60m" path="res://assets/interactables/baba_morena_koch2.png" id="11_baba2"]
 [ext_resource type="Texture2D" uid="uid://c0bcjkta4yvtd" path="res://assets/interactables/baba_morena_koch3.png" id="12_baba3"]
 [ext_resource type="Texture2D" uid="uid://wgw6b8qdmxe5" path="res://assets/interactables/baba_morena_koch4.png" id="13_baba4"]
+[ext_resource type="Texture2D" uid="uid://b4biy3wyuah83" path="res://assets/interactables/knitting_machine.png" id="13_kih21"]
 [ext_resource type="Texture2D" uid="uid://bie5wspbtmrxo" path="res://assets/interactables/baba_morena_koch5.png" id="14_baba5"]
 [ext_resource type="Texture2D" uid="uid://bw7uouvlxdcvc" path="res://assets/interactables/baba_morena_koch6.png" id="15_baba6"]
 [ext_resource type="Texture2D" uid="uid://ckric80hwbnlm" path="res://assets/interactables/baba_morena_koch7.png" id="16_baba7"]
 [ext_resource type="Texture2D" uid="uid://bnbh81cukjnvi" path="res://assets/interactables/baba_morena_koch8.png" id="17_baba8"]
+[ext_resource type="Script" uid="uid://dmg862xvh1lx5" path="res://scenes/spring_wave.gd" id="18_spring_wave"]
+[ext_resource type="Shader" uid="uid://c4rfpsp4axjom" path="res://scenes/spring_wave.gdshader" id="19_spring_shader"]
+[ext_resource type="Texture2D" uid="uid://166xjaxh4nsv" path="res://assets/background/spring_flowers.svg" id="20_spring_flowers"]
+[ext_resource type="PackedScene" uid="uid://bew45cuirqg8i" path="res://scenes/rabbit.tscn" id="21_rabbit"]
+[ext_resource type="Texture2D" uid="uid://csbwvf3gn4pl4" path="res://assets/ui/knitting window.png" id="22_knitting_frame"]
+[ext_resource type="Shader" uid="uid://cyviei1ljuvku" path="res://scenes/snowfall.gdshader" id="23_snowfall"]
+[ext_resource type="Texture2D" uid="uid://cra0l54lq0d0d" path="res://assets/interactables/log.png" id="24_log"]
+[ext_resource type="PackedScene" path="res://scenes/dialog_message.tscn" id="25_dialog_message"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spring_forest"]
+resource_local_to_scene = true
+shader = ExtResource("19_spring_shader")
+shader_parameter/is_ground = false
+shader_parameter/wave_origin = Vector2(0, 0)
+shader_parameter/wave_radius = 0.0
+shader_parameter/wave_highlight = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spring_ground"]
+resource_local_to_scene = true
+shader = ExtResource("19_spring_shader")
+shader_parameter/is_ground = true
+shader_parameter/wave_origin = Vector2(0, 0)
+shader_parameter/wave_radius = 0.0
+shader_parameter/wave_highlight = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kih21"]
+resource_local_to_scene = true
+radius = 137.36447
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
-size = Vector2(800, 24)
+size = Vector2(853, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
-size = Vector2(24, 531)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
-size = Vector2(56, 56)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sign"]
-size = Vector2(14, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_chest"]
-size = Vector2(48, 24)
+size = Vector2(59, 1479)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spinning_wheel"]
-size = Vector2(40, 30)
+size = Vector2(56, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
+size = Vector2(42, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_villager"]
 animations = [{
@@ -77,6 +100,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
 radius = 19.646883
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snowfall"]
+shader = ExtResource("23_snowfall")
+
 [sub_resource type="Shader" id="Shader_book_print"]
 code = "shader_type canvas_item;
 render_mode unshaded;
@@ -106,6 +132,7 @@ shader = SubResource("Shader_book_print")
 [node name="Level" type="Node2D" unique_id=400766368]
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=64600032]
+material = SubResource("ShaderMaterial_spring_forest")
 offset_left = -490.0
 offset_top = -269.0
 offset_right = 470.0
@@ -113,212 +140,1843 @@ offset_bottom = 291.0
 color = Color(0, 0.37534875, 0.7344054, 1)
 
 [node name="Ground" type="ColorRect" parent="." unique_id=54698927]
-offset_left = -400.0
-offset_top = -1180.0
-offset_right = 400.0
-offset_bottom = 207.0
-color = Color(0.93788934, 0.9999998, 0.9987996, 1)
+material = SubResource("ShaderMaterial_spring_ground")
+offset_left = -425.0
+offset_top = -966.0
+offset_right = 375.0
+offset_bottom = 202.0
+color = Color(0.99215686, 0.99607843, 0.99607843, 1)
+
+[node name="ground" type="Node2D" parent="." unique_id=1518779019]
+
+[node name="TextureRect" type="TextureRect" parent="ground" unique_id=575999790]
+offset_left = 56.0
+offset_top = -581.0
+offset_right = 209.0
+offset_bottom = -418.0
+texture = ExtResource("2_556r4")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="ground" unique_id=505019936]
+offset_left = -237.0
+offset_top = 2.0
+offset_right = -110.0
+offset_bottom = 137.30066
+texture = ExtResource("3_7agi7")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="ground" unique_id=1872076142]
+offset_left = 40.0
+offset_top = -674.0
+offset_right = 115.0
+offset_bottom = -594.098
+texture = ExtResource("4_kih21")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="ground" unique_id=509173446]
+offset_left = 167.0
+offset_top = -106.0
+offset_right = 303.0
+offset_bottom = 38.888916
+texture = ExtResource("5_w3o6u")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="ground" unique_id=1608846039]
+offset_left = -80.0
+offset_top = -279.0
+offset_right = 20.0
+offset_bottom = -172.46402
+texture = ExtResource("3_7agi7")
+expand_mode = 1
+
+[node name="Rabbit" parent="." unique_id=1511945520 instance=ExtResource("21_rabbit")]
+position = Vector2(172, -299)
+
+[node name="Rabbit2" parent="." unique_id=348236355 instance=ExtResource("21_rabbit")]
+position = Vector2(-262, -127)
+
+[node name="ActivationRadius" parent="Rabbit2" index="0" unique_id=1100248969]
+shape = SubResource("CircleShape2D_kih21")
+
+[node name="Sprite" parent="Rabbit2" index="1" unique_id=66301092]
+position = Vector2(13.08, -7)
+flip_h = true
 
 [node name="BackgroundObjects" type="Node2D" parent="." unique_id=428100957]
 
-[node name="Tree4" type="TextureRect" parent="BackgroundObjects" unique_id=147236695]
-offset_left = 214.0
-offset_top = -25.0
-offset_right = 278.0
-offset_bottom = 39.0
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects" unique_id=608868092]
+offset_left = -406.0
+offset_top = 23.0
+offset_right = -289.0
+offset_bottom = 140.0
 mouse_filter = 2
-texture = ExtResource("5_wc255")
+texture = ExtResource("2_3ies3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Tree1" type="TextureRect" parent="BackgroundObjects" unique_id=1659511990]
-offset_left = 152.0
-offset_top = -40.0
-offset_right = 269.0
-offset_bottom = 77.0
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=1432636268]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -89.0
+offset_right = 126.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree22" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1418687318]
+layout_mode = 0
+offset_left = -79.0
+offset_top = -622.0
+offset_right = 141.0
+offset_bottom = -372.6667
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree21" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1547255453]
+layout_mode = 0
+offset_left = 26.0
+offset_top = -355.0
+offset_right = 246.0
+offset_bottom = -105.66669
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree12" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree21" unique_id=819297030]
+layout_mode = 0
+offset_left = 618.0
+offset_top = -114.0
+offset_right = 757.0
+offset_bottom = 25.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree7" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree21/Tree12" unique_id=2029382225]
+layout_mode = 0
+offset_left = -393.0
+offset_top = 876.0
+offset_right = -254.0
+offset_bottom = 1015.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree21" unique_id=1067919639]
+layout_mode = 0
+offset_left = 480.0
+offset_top = -352.0
+offset_right = 700.0
+offset_bottom = -102.66669
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1683511680]
+layout_mode = 0
+offset_left = -59.0
+offset_top = -87.0
+offset_right = 58.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=19783971]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 81.0
+offset_right = 89.0
+offset_bottom = 198.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree19" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14" unique_id=1359279682]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 185.0
+offset_right = 1250.0
+offset_bottom = 368.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree18" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14" unique_id=1064319897]
+layout_mode = 0
+offset_left = 961.0
+offset_top = 459.0
+offset_right = 1203.0
+offset_bottom = 642.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14" unique_id=645478226]
+layout_mode = 0
+offset_left = 289.0
+offset_top = -1077.0
+offset_right = 619.0
+offset_bottom = -730.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14" unique_id=1689934975]
+layout_mode = 0
+offset_left = 913.0
+offset_top = 411.0
+offset_right = 1155.0
+offset_bottom = 594.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14/Tree16" unique_id=2135874151]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 56.0
+offset_right = 178.0
+offset_bottom = 239.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14/Tree16/Tree14" unique_id=1193560934]
+layout_mode = 0
+offset_left = -103.0
+offset_top = 17.0
+offset_right = 139.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14/Tree14" unique_id=1743969673]
+layout_mode = 0
+offset_left = 609.0
+offset_top = 501.0
+offset_right = 851.0
+offset_bottom = 684.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree26" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=1968595264]
+layout_mode = 0
+offset_left = 1005.0
+offset_right = 1247.0
+offset_bottom = 183.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree25" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=1840865810]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 168.0
+offset_right = 1194.0
+offset_bottom = 351.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=258219749]
+layout_mode = 0
+offset_left = 1001.0
+offset_top = 347.0
+offset_right = 1243.0
+offset_bottom = 530.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=93905737]
+layout_mode = 0
+offset_left = 969.0
+offset_top = 515.0
+offset_right = 1211.0
+offset_bottom = 698.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree22" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=856474244]
+layout_mode = 0
+offset_left = -232.0
+offset_top = -741.0
+offset_right = 98.0
+offset_bottom = -394.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree21" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=1406391581]
+layout_mode = 0
+offset_left = 91.0
+offset_top = -1014.0
+offset_right = 421.0
+offset_bottom = -667.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree20" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=908730246]
+layout_mode = 0
+offset_left = 673.0
+offset_top = -929.0
+offset_right = 1003.0
+offset_bottom = -582.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree19" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=401153266]
+layout_mode = 0
+offset_left = 883.0
+offset_top = -853.0
+offset_right = 1213.0
+offset_bottom = -506.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree18" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=705605725]
+layout_mode = 0
+offset_left = 920.0
+offset_top = -670.0
+offset_right = 1250.0
+offset_bottom = -323.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=127483060]
+layout_mode = 0
+offset_left = 902.0
+offset_top = -308.0
+offset_right = 1232.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=1774423701]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 540.0
+offset_right = 1464.6667
+offset_bottom = 967.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree14" unique_id=1658754311]
+layout_mode = 0
+offset_left = -222.0
+offset_top = -622.0
+offset_right = 108.0
+offset_bottom = -275.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree28" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1199273426]
+layout_mode = 0
+offset_left = 938.0
+offset_top = 28.0
+offset_right = 1180.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=2102069170]
+layout_mode = 0
+offset_left = -273.0
+offset_top = -911.0
+offset_right = 57.0
+offset_bottom = -564.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree26" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1640883308]
+layout_mode = 0
+offset_left = -176.0
+offset_top = -1038.0
+offset_right = 154.0
+offset_bottom = -691.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree25" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=353043735]
+layout_mode = 0
+offset_left = 401.0
+offset_top = -1022.0
+offset_right = 731.0
+offset_bottom = -675.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=492458470]
+layout_mode = 0
+offset_left = 863.0
+offset_top = -250.0
+offset_right = 1193.0
+offset_bottom = 97.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree20" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1964831782]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 490.0
+offset_right = 674.0
+offset_bottom = 673.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree19" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1286742461]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 571.0
+offset_right = 695.0
+offset_bottom = 754.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree11" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1595202136]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 229.0
+offset_right = 580.0
+offset_bottom = 443.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree18" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=923171639]
+layout_mode = 0
+offset_left = 969.0
+offset_top = -128.0
+offset_right = 1533.6667
+offset_bottom = 299.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree18" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14/Tree18" unique_id=278569110]
+layout_mode = 0
+offset_left = 969.0
+offset_top = -128.0
+offset_right = 1533.6667
+offset_bottom = 299.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=379318368]
+layout_mode = 0
+offset_left = -186.0
+offset_top = -524.0
+offset_right = 37.0
+offset_bottom = -289.51215
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=361680225]
+layout_mode = 0
+offset_left = -150.0
+offset_top = -618.0
+offset_right = 106.0
+offset_bottom = -421.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree14/Tree14" unique_id=1609972139]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 213.0
+offset_right = 1062.6667
+offset_bottom = 640.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree21" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=113892426]
+layout_mode = 0
+offset_left = 694.0
+offset_top = -323.0
+offset_right = 1024.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=832784963]
+layout_mode = 0
+offset_left = 784.0
+offset_top = 85.0
+offset_right = 1348.6667
+offset_bottom = 512.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=1157325501]
+layout_mode = 0
+offset_left = -33.0
+offset_top = -894.0
+offset_right = 187.0
+offset_bottom = -644.6667
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=144115948]
+layout_mode = 0
+offset_left = -55.0
+offset_top = -454.0
+offset_right = 201.0
+offset_bottom = -257.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree4" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=1449186903]
+layout_mode = 0
+offset_left = -53.0
+offset_top = -770.0
+offset_right = 82.0
+offset_bottom = -617.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree32" type="TextureRect" parent="BackgroundObjects/Tree14/Tree4" unique_id=1533062908]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 50.0
+offset_right = 178.0
+offset_bottom = 196.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree3" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=1601122595]
+layout_mode = 0
+offset_left = -43.0
+offset_top = -743.0
+offset_right = 126.0
+offset_bottom = -551.4667
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree6" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=834893714]
+layout_mode = 0
+offset_left = 751.0
+offset_top = -686.0
+offset_right = 890.0
+offset_bottom = -547.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree36" type="TextureRect" parent="BackgroundObjects/Tree14" unique_id=1542689256]
+layout_mode = 0
+offset_left = 614.0
+offset_top = -906.0
+offset_right = 773.0
+offset_bottom = -681.433
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree36" type="TextureRect" parent="BackgroundObjects/Tree14/Tree36" unique_id=2030287513]
+layout_mode = 0
+offset_left = -36.0
+offset_top = -878.0
+offset_right = 61.0
+offset_bottom = -741.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree22" type="TextureRect" parent="BackgroundObjects" unique_id=1892405065]
+offset_left = 291.0
+offset_top = -804.0
+offset_right = 494.0
+offset_bottom = -573.93335
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree22" type="TextureRect" parent="BackgroundObjects/Tree22" unique_id=103137550]
+layout_mode = 0
+offset_left = 297.0
+offset_top = -1040.0
+offset_right = 500.0
+offset_bottom = -809.93335
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree2" type="TextureRect" parent="BackgroundObjects/Tree22" unique_id=452857885]
+layout_mode = 0
+offset_left = -125.0
+offset_top = 453.0
+offset_right = 74.0
+offset_bottom = 678.5333
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree3" type="TextureRect" parent="BackgroundObjects" unique_id=548839603]
+offset_left = -154.0
+offset_top = 93.0
+offset_right = 19.0
+offset_bottom = 266.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree33" type="TextureRect" parent="BackgroundObjects" unique_id=1311884637]
+offset_left = 197.0
+offset_top = -479.0
+offset_right = 370.0
+offset_bottom = -306.0
 mouse_filter = 2
 texture = ExtResource("1_t1rx8")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Tree2" type="TextureRect" parent="BackgroundObjects" unique_id=120641900]
-offset_left = -318.0
-offset_top = -75.0
-offset_right = -190.0
-offset_bottom = 53.0
+offset_left = -331.0
+offset_top = -101.0
+offset_right = -196.0
+offset_bottom = 52.0
 mouse_filter = 2
 texture = ExtResource("2_8iemx")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Tree6" type="TextureRect" parent="BackgroundObjects" unique_id=2055229012]
-offset_left = -175.0
-offset_top = -260.0
-offset_right = -111.0
-offset_bottom = -196.0
+[node name="Tree2" type="TextureRect" parent="BackgroundObjects/Tree2" unique_id=255152133]
+layout_mode = 0
+offset_left = 148.0
+offset_top = -38.0
+offset_right = 283.0
+offset_bottom = 115.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree35" type="TextureRect" parent="BackgroundObjects" unique_id=2120635018]
+offset_left = 270.0
+offset_top = -886.0
+offset_right = 468.0
+offset_bottom = -661.6
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree22" type="TextureRect" parent="BackgroundObjects/Tree35" unique_id=2021820264]
+layout_mode = 0
+offset_left = -535.0
+offset_top = 771.0
+offset_right = -427.0
+offset_bottom = 879.0
+mouse_filter = 2
+texture = ExtResource("4_fpun6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree35" unique_id=2068130713]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 384.0
+offset_right = 276.0
+offset_bottom = 536.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree35/Tree14" unique_id=1782628227]
+layout_mode = 0
+offset_left = 81.0
+offset_top = -118.99997
+offset_right = 316.0
+offset_bottom = 128.10608
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree35/Tree14/Tree14" unique_id=1860189568]
+layout_mode = 0
+offset_left = 85.0
+offset_top = -59.0
+offset_right = 415.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree34" type="TextureRect" parent="BackgroundObjects" unique_id=151134711]
+offset_left = -409.0
+offset_top = -673.0
+offset_right = -232.0
+offset_bottom = -472.40002
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree38" type="TextureRect" parent="BackgroundObjects" unique_id=102990]
+offset_left = -346.0
+offset_top = -632.0
+offset_right = -169.0
+offset_bottom = -431.40002
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree1" type="TextureRect" parent="BackgroundObjects" unique_id=1659511990]
+offset_left = 160.0
+offset_top = 121.0
+offset_right = 277.0
+offset_bottom = 238.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree18" type="TextureRect" parent="BackgroundObjects" unique_id=601091400]
+offset_left = -53.0
+offset_top = 94.0
+offset_right = 91.0
+offset_bottom = 257.2
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree10" type="TextureRect" parent="BackgroundObjects" unique_id=595319233]
+offset_left = -257.0
+offset_top = -112.0
+offset_right = -119.0
+offset_bottom = 26.0
 mouse_filter = 2
 texture = ExtResource("3_64w2a")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Tree6" type="TextureRect" parent="BackgroundObjects" unique_id=2055229012]
+offset_left = 190.0
+offset_top = -352.0
+offset_right = 329.0
+offset_bottom = -213.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects" unique_id=854962451]
+offset_left = -324.0
+offset_top = -539.0
+offset_right = -185.0
+offset_bottom = -400.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects/Tree27" unique_id=23199680]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 63.0
+offset_right = 225.0
+offset_bottom = 202.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree28" type="TextureRect" parent="BackgroundObjects/Tree27" unique_id=1237780727]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 23.0
+offset_right = 184.0
+offset_bottom = 162.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects/Tree27/Tree28" unique_id=565121104]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 63.0
+offset_right = 225.0
+offset_bottom = 202.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree28" type="TextureRect" parent="BackgroundObjects/Tree27/Tree28" unique_id=1516030663]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 23.0
+offset_right = 184.0
+offset_bottom = 162.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects/Tree27/Tree28/Tree28" unique_id=1149836580]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 63.0
+offset_right = 225.0
+offset_bottom = 202.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree26" type="TextureRect" parent="BackgroundObjects" unique_id=1538250260]
+offset_left = 281.0
+offset_top = -134.0
+offset_right = 420.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree26" type="TextureRect" parent="BackgroundObjects/Tree26" unique_id=151809656]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 59.0
+offset_right = 147.0
+offset_bottom = 198.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree26" type="TextureRect" parent="BackgroundObjects/Tree26/Tree26" unique_id=334061947]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 59.0
+offset_right = 147.0
+offset_bottom = 198.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree26" unique_id=1765285192]
+layout_mode = 0
+offset_left = 173.0
+offset_top = -553.0
+offset_right = 503.0
+offset_bottom = -206.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Tree5" type="TextureRect" parent="BackgroundObjects" unique_id=1105883077]
-offset_left = -225.0
-offset_top = -31.0
-offset_right = -145.0
-offset_bottom = 49.0
+offset_left = -283.0
+offset_top = -12.0
+offset_right = -203.0
+offset_bottom = 68.0
 mouse_filter = 2
 texture = ExtResource("4_fpun6")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Tree8" type="TextureRect" parent="BackgroundObjects" unique_id=453128818]
-offset_left = -766.0
-offset_top = -28.0
-offset_right = -652.0
-offset_bottom = 86.0
+offset_left = 259.0
+offset_top = -230.0
+offset_right = 373.0
+offset_bottom = -116.0
 mouse_filter = 2
 texture = ExtResource("6_arp2o")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects" unique_id=1697240192]
+offset_left = 174.0
+offset_top = -420.0
+offset_right = 288.0
+offset_bottom = -306.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree30" type="TextureRect" parent="BackgroundObjects/Tree23" unique_id=1992430871]
+layout_mode = 0
+offset_left = -542.0
+offset_top = 138.0
+offset_right = -381.0
+offset_bottom = 284.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects/Tree23" unique_id=1933893063]
+layout_mode = 0
+offset_left = 44.0
+offset_top = -164.0
+offset_right = 158.0
+offset_bottom = -50.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects/Tree23/Tree23" unique_id=292165547]
+layout_mode = 0
+offset_left = 100.0
+offset_top = -36.0
+offset_right = 214.0
+offset_bottom = 78.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree23" unique_id=1541556511]
+layout_mode = 0
+offset_left = 73.0
+offset_top = -289.0
+offset_right = 187.0
+offset_bottom = -175.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects/Tree23/Tree24" unique_id=2095680662]
+layout_mode = 0
+offset_left = -364.0
+offset_top = 358.0
+offset_right = -250.0
+offset_bottom = 472.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree23/Tree24" unique_id=1891707396]
+layout_mode = 0
+offset_left = -367.0
+offset_top = -109.0
+offset_right = -253.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree23/Tree24/Tree24" unique_id=1648134801]
+layout_mode = 0
+offset_left = -129.0
+offset_top = -44.0
+offset_right = 19.0
+offset_bottom = 104.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree25" type="TextureRect" parent="BackgroundObjects" unique_id=1512501452]
+offset_left = -257.0
+offset_top = -364.0
+offset_right = -150.0
+offset_bottom = -250.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects" unique_id=1468038258]
+offset_left = -438.0
+offset_top = -276.0
+offset_right = -218.0
+offset_bottom = -26.666687
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Tree9" type="TextureRect" parent="BackgroundObjects" unique_id=316536508]
-offset_left = -484.0
-offset_top = -16.0
-offset_right = -370.0
-offset_bottom = 98.0
+offset_left = 241.0
+offset_top = -55.0
+offset_right = 355.0
+offset_bottom = 59.0
 mouse_filter = 2
 texture = ExtResource("6_arp2o")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Tree7" type="TextureRect" parent="BackgroundObjects" unique_id=1664466677]
-offset_left = -484.0
-offset_top = -16.0
-offset_right = -370.0
-offset_bottom = 98.0
+offset_left = -348.0
+offset_top = -17.0
+offset_right = -234.0
+offset_bottom = 97.0
 mouse_filter = 2
 texture = ExtResource("6_arp2o")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Tree3" type="TextureRect" parent="BackgroundObjects" unique_id=695475677]
-offset_left = -202.0
-offset_top = -4.0
-offset_right = -88.0
-offset_bottom = 110.0
+[node name="Tree19" type="TextureRect" parent="BackgroundObjects" unique_id=1675033962]
+offset_left = -294.0
+offset_top = 98.0
+offset_right = -177.0
+offset_bottom = 215.0
 mouse_filter = 2
-texture = ExtResource("7_5k0ak")
+texture = ExtResource("1_t1rx8")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Snowdrift1" type="TextureRect" parent="BackgroundObjects" unique_id=860002611]
-offset_left = -48.0
-offset_top = 14.0
-offset_right = -25.0
-offset_bottom = 37.0
+[node name="Tree4" type="TextureRect" parent="BackgroundObjects" unique_id=720937744]
+offset_left = -226.0
+offset_top = -471.0
+offset_right = -91.0
+offset_bottom = -318.0
 mouse_filter = 2
-texture = ExtResource("7_fpun6")
+texture = ExtResource("2_8iemx")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Snowdrift2" type="TextureRect" parent="BackgroundObjects" unique_id=1707670420]
-offset_left = -64.0
-offset_top = 46.0
-offset_right = -28.300003
-offset_bottom = 67.0
+[node name="Tree32" type="TextureRect" parent="BackgroundObjects/Tree4" unique_id=1778535974]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 50.0
+offset_right = 178.0
+offset_bottom = 196.0
 mouse_filter = 2
-texture = ExtResource("8_wc255")
+texture = ExtResource("1_t1rx8")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Snowdrift3" type="TextureRect" parent="BackgroundObjects" unique_id=21717910]
-offset_left = 39.0
+[node name="Tree3" type="TextureRect" parent="BackgroundObjects/Tree4/Tree32" unique_id=261933086]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 141.0
+offset_right = 26.0
+offset_bottom = 294.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree21" type="TextureRect" parent="BackgroundObjects" unique_id=1354727693]
+offset_left = -375.0
+offset_top = 44.0
+offset_right = -205.0
+offset_bottom = 204.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree36" type="TextureRect" parent="BackgroundObjects" unique_id=1488470112]
+offset_left = -309.0
+offset_top = -517.0
+offset_right = -212.0
+offset_bottom = -380.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects/Tree36" unique_id=2107833340]
+layout_mode = 0
+offset_left = 501.0
+offset_top = -162.0
+offset_right = 640.0
+offset_bottom = -23.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree36" type="TextureRect" parent="BackgroundObjects/Tree36" unique_id=32630957]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 117.999985
+offset_right = 263.0
+offset_bottom = 331.26807
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree27" type="TextureRect" parent="BackgroundObjects/Tree36/Tree36" unique_id=1475879893]
+layout_mode = 0
+offset_left = 501.0
+offset_top = -162.0
+offset_right = 640.0
+offset_bottom = -23.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects" unique_id=1153618457]
+offset_left = -247.0
+offset_top = 91.0
+offset_right = -71.0
+offset_bottom = 290.46667
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree3" type="TextureRect" parent="BackgroundObjects/Tree16" unique_id=1482414700]
+layout_mode = 0
+offset_left = 310.0
+offset_top = -9.0
+offset_right = 483.0
+offset_bottom = 164.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree16" unique_id=1944004459]
+layout_mode = 0
+offset_left = 459.0
+offset_top = -118.0
+offset_right = 635.0
+offset_bottom = 81.466675
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16" unique_id=495695774]
+layout_mode = 0
+offset_left = 53.0
 offset_top = 36.0
-offset_right = 64.0
-offset_bottom = 61.0
+offset_right = 256.0
+offset_bottom = 266.06665
 mouse_filter = 2
-texture = ExtResource("9_arp2o")
+texture = ExtResource("2_8iemx")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16/Tree16" unique_id=1130269017]
+layout_mode = 0
+offset_left = -392.0
+offset_top = 121.0
+offset_right = -189.0
+offset_bottom = 351.06665
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree32" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16/Tree16/Tree16" unique_id=353159030]
+layout_mode = 0
+offset_left = 393.0
+offset_top = -308.0
+offset_right = 957.66675
+offset_bottom = 119.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16/Tree16/Tree16" unique_id=1385053198]
+layout_mode = 0
+offset_left = -288.0
+offset_top = -57.0
+offset_right = -85.0
+offset_bottom = 173.06665
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16/Tree16/Tree16/Tree16" unique_id=1564255858]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 24.0
+offset_right = 289.0
+offset_bottom = 273.3333
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16/Tree16/Tree16/Tree16/Tree16" unique_id=449440842]
+layout_mode = 0
+offset_left = 107.0
+offset_top = -430.0
+offset_right = 232.0
+offset_bottom = -305.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree24" type="TextureRect" parent="BackgroundObjects/Tree16/Tree16/Tree16/Tree16/Tree16/Tree16/Tree24" unique_id=1966570173]
+layout_mode = 0
+offset_left = 73.0
+offset_top = -488.0
+offset_right = 198.0
+offset_bottom = -363.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree20" type="TextureRect" parent="BackgroundObjects/Tree16" unique_id=400779963]
+layout_mode = 0
+offset_left = 462.0
+offset_top = -13.0
+offset_right = 598.0
+offset_bottom = 123.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree20" type="TextureRect" parent="BackgroundObjects" unique_id=110632961]
+offset_left = 11.0
+offset_top = 101.0
+offset_right = 147.0
+offset_bottom = 237.0
+mouse_filter = 2
+texture = ExtResource("1_t1rx8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree17" type="TextureRect" parent="BackgroundObjects" unique_id=182194146]
+offset_left = -191.0
+offset_top = -96.0
+offset_right = -77.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects" unique_id=350559989]
+offset_left = -474.0
+offset_top = -389.0
+offset_right = -251.0
+offset_bottom = -154.51213
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree28" type="TextureRect" parent="BackgroundObjects" unique_id=1850351829]
+offset_left = 227.0
+offset_top = -295.0
+offset_right = 366.0
+offset_bottom = -156.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree29" type="TextureRect" parent="BackgroundObjects" unique_id=1882275426]
+offset_left = 184.0
+offset_top = -301.0
+offset_right = 323.0
+offset_bottom = -162.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree30" type="TextureRect" parent="BackgroundObjects" unique_id=330753095]
+offset_left = 198.0
+offset_top = -227.0
+offset_right = 337.0
+offset_bottom = -88.0
+mouse_filter = 2
+texture = ExtResource("3_64w2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree12" type="TextureRect" parent="BackgroundObjects" unique_id=450471196]
+offset_left = 229.0
+offset_top = -177.0
+offset_right = 343.0
+offset_bottom = -63.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree22" type="TextureRect" parent="BackgroundObjects/Tree12" unique_id=156979635]
+layout_mode = 0
+offset_left = -584.0
+offset_top = 23.0
+offset_right = -414.0
+offset_bottom = 183.0
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree23" type="TextureRect" parent="BackgroundObjects/Tree12" unique_id=2107231178]
+layout_mode = 0
+offset_left = -714.0
+offset_top = 190.0
+offset_right = -597.0
+offset_bottom = 307.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23" unique_id=1032370417]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 35.0
+offset_right = 184.0
+offset_bottom = 202.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14" unique_id=1006762156]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 35.0
+offset_right = 184.0
+offset_bottom = 202.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14" unique_id=231272336]
+layout_mode = 0
+offset_left = -154.0
+offset_top = 15.0
+offset_right = 176.0
+offset_bottom = 362.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14" unique_id=1656023769]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 45.0
+offset_right = 416.0
+offset_bottom = 392.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14" unique_id=1118029146]
+layout_mode = 0
+offset_left = -200.0
+offset_top = -344.0
+offset_right = 130.0
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree14" unique_id=889663306]
+layout_mode = 0
+offset_left = 68.0
+offset_top = -235.0
+offset_right = 398.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree14/Tree14" unique_id=1058920272]
+layout_mode = 0
+offset_left = 110.0
+offset_top = -99.0
+offset_right = 366.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14" unique_id=187751962]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 45.0
+offset_right = 416.0
+offset_bottom = 392.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15" unique_id=1149769788]
+layout_mode = 0
+offset_left = -200.0
+offset_top = -344.0
+offset_right = 130.0
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree14" unique_id=2070059289]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -253.0
+offset_right = 339.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree14/Tree14" unique_id=169627476]
+layout_mode = 0
+offset_left = 110.0
+offset_top = -99.0
+offset_right = 366.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree32" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree14" unique_id=537356424]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 337.0
+offset_right = 1026.6667
+offset_bottom = 764.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15" unique_id=995650755]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 717.0
+offset_right = 526.0
+offset_bottom = 1064.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree15" unique_id=339519102]
+layout_mode = 0
+offset_left = -200.0
+offset_top = -344.0
+offset_right = 130.0
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree15/Tree14" unique_id=1053524192]
+layout_mode = 0
+offset_left = 68.0
+offset_top = -235.0
+offset_right = 398.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree15/Tree14/Tree14" unique_id=1941014579]
+layout_mode = 0
+offset_left = 110.0
+offset_top = -99.0
+offset_right = 366.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree15/Tree14" unique_id=1748059834]
+layout_mode = 0
+offset_left = -200.0
+offset_top = -344.0
+offset_right = 130.0
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree15/Tree14/Tree15" unique_id=967693886]
+layout_mode = 0
+offset_left = 64.0
+offset_top = -234.0
+offset_right = 394.0
+offset_bottom = 113.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree14/Tree15/Tree15/Tree14/Tree15/Tree14" unique_id=300811806]
+layout_mode = 0
+offset_left = 56.0
+offset_top = -99.0
+offset_right = 312.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14" unique_id=1735614738]
+layout_mode = 0
+offset_left = 1058.0
+offset_top = -663.0
+offset_right = 1300.0
+offset_bottom = -480.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree15" unique_id=1529606311]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 32.0
+offset_right = 226.0
+offset_bottom = 215.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree14/Tree14/Tree14/Tree15/Tree14" unique_id=882621526]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 346.0
+offset_right = 420.0
+offset_bottom = 529.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23" unique_id=668953028]
+layout_mode = 0
+offset_left = 647.0
+offset_top = 146.0
+offset_right = 1017.0
+offset_bottom = 442.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree15" type="TextureRect" parent="BackgroundObjects/Tree12/Tree23/Tree15" unique_id=847064177]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 275.0
+offset_right = 1275.0
+offset_bottom = 458.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree31" type="TextureRect" parent="BackgroundObjects" unique_id=819571980]
+offset_left = 155.0
+offset_top = -714.0
+offset_right = 375.0
+offset_bottom = -464.6667
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree13" type="TextureRect" parent="BackgroundObjects" unique_id=545384621]
+offset_left = 195.0
+offset_top = -555.0
+offset_right = 309.0
+offset_bottom = -441.0
+mouse_filter = 2
+texture = ExtResource("6_arp2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree13" unique_id=824778212]
+layout_mode = 0
+offset_left = 101.0
+offset_top = -54.0
+offset_right = 431.0
+offset_bottom = 293.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16" unique_id=1243019275]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 207.00002
+offset_right = 208.0
+offset_bottom = 371.03638
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16" unique_id=1149556954]
+layout_mode = 0
+offset_left = 86.0
+offset_top = -191.0
+offset_right = 416.0
+offset_bottom = 156.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16/Tree16" unique_id=316861849]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 207.00002
+offset_right = 208.0
+offset_bottom = 371.03638
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16/Tree16" unique_id=206891267]
+layout_mode = 0
+offset_left = 86.0
+offset_top = -191.0
+offset_right = 416.0
+offset_bottom = 156.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree14" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16/Tree16/Tree16" unique_id=1370580141]
+layout_mode = 0
+offset_left = -874.0
+offset_top = 469.0
+offset_right = -718.0
+offset_bottom = 633.0364
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16/Tree16/Tree16" unique_id=1747060112]
+layout_mode = 0
+offset_left = -871.0
+offset_top = 512.0
+offset_right = -668.0
+offset_bottom = 726.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree16" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16/Tree16/Tree16/Tree16" unique_id=1423265759]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 47.0
+offset_right = 227.0
+offset_bottom = 152.41872
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree19" type="TextureRect" parent="BackgroundObjects/Tree13/Tree16" unique_id=1530514727]
+layout_mode = 0
+offset_left = -965.0
+offset_top = -201.0
+offset_right = -635.0
+offset_bottom = 146.0
+mouse_filter = 2
+texture = ExtResource("2_3ies3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tree37" type="TextureRect" parent="BackgroundObjects" unique_id=757992079]
+offset_left = 240.0
+offset_top = -677.0
+offset_right = 417.0
+offset_bottom = -476.40002
+mouse_filter = 2
+texture = ExtResource("2_8iemx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpringWave" type="Node2D" parent="." unique_id=981601448]
+modulate = Color(1, 1, 1, 0)
+script = ExtResource("18_spring_wave")
+
+[node name="FlowersByWheel" type="Sprite2D" parent="SpringWave" unique_id=2114469034]
+position = Vector2(-44, -607)
+rotation = -0.15
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("20_spring_flowers")
+
+[node name="FlowersByTrail" type="Sprite2D" parent="SpringWave" unique_id=1833901672]
+position = Vector2(68, -568)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("20_spring_flowers")
+flip_h = true
+
+[node name="FlowersAtTurn" type="Sprite2D" parent="SpringWave" unique_id=599881957]
+position = Vector2(-82, -513)
+rotation = 0.09
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("20_spring_flowers")
+
+[node name="FlowersInClearing" type="Sprite2D" parent="SpringWave" unique_id=2111737482]
+position = Vector2(104, -452)
+rotation = -0.12
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("20_spring_flowers")
+
+[node name="FlowersByClearingEdge" type="Sprite2D" parent="SpringWave" unique_id=612164152]
+position = Vector2(86, -435)
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("20_spring_flowers")
+flip_h = true
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=2110439674]
 
 [node name="Top" type="CollisionShape2D" parent="Walls" unique_id=857631134]
-position = Vector2(-4, -1195)
+position = Vector2(13, -727)
 shape = SubResource("RectangleShape2D_wall_h")
 
 [node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1485625678]
-position = Vector2(0, 212)
+position = Vector2(-26.5, 179)
 shape = SubResource("RectangleShape2D_wall_h")
 
 [node name="Left" type="CollisionShape2D" parent="Walls" unique_id=633691982]
-position = Vector2(-405, -47)
+position = Vector2(-438, -190)
 shape = SubResource("RectangleShape2D_wall_v")
 
 [node name="Right" type="CollisionShape2D" parent="Walls" unique_id=891347647]
-position = Vector2(412, -65.5)
+position = Vector2(412, -374)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Crate" type="StaticBody2D" parent="." unique_id=974176047]
-position = Vector2(150, -60)
-
-[node name="Shape" type="CollisionShape2D" parent="Crate" unique_id=1692971192]
-shape = SubResource("RectangleShape2D_crate")
-
-[node name="Visual" type="Polygon2D" parent="Crate" unique_id=1839032711]
-color = Color(0.545, 0.427, 0.278, 1)
-polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
-
-[node name="Sign" type="StaticBody2D" parent="." unique_id=282523714 groups=["interactable"]]
-position = Vector2(90, 20)
-script = ExtResource("4_interactable")
-text = "Дальше — на север."
-
-[node name="Visual" type="Polygon2D" parent="Sign" unique_id=1786955976]
-color = Color(0.42, 0.33, 0.22, 1)
-polygon = PackedVector2Array(-7, 14, 7, 14, 7, -18, -7, -18)
-
-[node name="Shape" type="CollisionShape2D" parent="Sign" unique_id=1665515376]
-shape = SubResource("RectangleShape2D_sign")
-
-[node name="Chest" type="StaticBody2D" parent="." unique_id=267702804 groups=["interactable"]]
-position = Vector2(-120, -10)
-script = ExtResource("4_interactable")
-kind = "window"
-text = "Старый сундук. Внутри — записка: «Не забудь закрыть окно по Escape»."
-
-[node name="Visual" type="Polygon2D" parent="Chest" unique_id=1900695024]
-color = Color(0.55, 0.38, 0.2, 1)
-polygon = PackedVector2Array(-24, 6, 24, 6, 24, -12, -24, -12)
-
-[node name="Shape" type="CollisionShape2D" parent="Chest" unique_id=2000952589]
-shape = SubResource("RectangleShape2D_chest")
-
 [node name="SpinningWheel" type="StaticBody2D" parent="." unique_id=2088022740 groups=["interactable"]]
-position = Vector2(0, -68)
+position = Vector2(8, -630)
 script = ExtResource("4_interactable")
 kind = "spinning"
 
-[node name="Frame" type="Polygon2D" parent="SpinningWheel" unique_id=1962579516]
-color = Color(0.49, 0.29, 0.16, 1)
-polygon = PackedVector2Array(-19, 13, -10, -5, 14, -5, 19, 13, 14, 13, 10, 5, -10, 5, -14, 13)
-
-[node name="Wheel" type="Line2D" parent="SpinningWheel" unique_id=833820397]
-points = PackedVector2Array(-5, -16, 3, -13, 6, -6, 3, 1, -5, 4, -13, 1, -16, -6, -13, -13)
-closed = true
-width = 2.5
-default_color = Color(0.7, 0.46, 0.25, 1)
-
-[node name="Spokes" type="Line2D" parent="SpinningWheel" unique_id=1101358482]
-points = PackedVector2Array(-5, -16, -5, 4, -5, -6, -16, -6, 6, -6)
-width = 1.5
-default_color = Color(0.7, 0.46, 0.25, 1)
-
 [node name="Shape" type="CollisionShape2D" parent="SpinningWheel" unique_id=720783015]
+position = Vector2(-2, -1.5)
 shape = SubResource("RectangleShape2D_spinning_wheel")
 
+[node name="TextureRect" type="TextureRect" parent="SpinningWheel" unique_id=575042788]
+offset_left = -42.0
+offset_top = -39.0
+offset_right = 29.841896
+offset_bottom = 25.0
+texture = ExtResource("13_kih21")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="Villager" type="StaticBody2D" parent="." unique_id=670508551 groups=["interactable"]]
-position = Vector2(-68, -54)
+position = Vector2(-60, -438)
 script = ExtResource("4_interactable")
 text = "Привет! Прялка стоит чуть дальше, на севере."
 
@@ -332,11 +1990,35 @@ autoplay = "baba"
 offset = Vector2(0, -258)
 
 [node name="Shape" type="CollisionShape2D" parent="Villager" unique_id=132854421]
-position = Vector2(-4, -34)
+position = Vector2(-6, -29)
 shape = SubResource("CircleShape2D_npc")
 
+[node name="RemovableLog" type="StaticBody2D" parent="." groups=["interactable"]]
+position = Vector2(-80, 42)
+script = ExtResource("4_interactable")
+kind = "disappear"
+
+[node name="Sprite" type="Sprite2D" parent="RemovableLog"]
+position = Vector2(0, -8)
+scale = Vector2(0.25, 0.25)
+texture_filter = 2
+texture = ExtResource("24_log")
+
+[node name="Shape" type="CollisionShape2D" parent="RemovableLog"]
+position = Vector2(0, -6)
+rotation = 0.75
+shape = SubResource("RectangleShape2D_log")
+
 [node name="Player" parent="." unique_id=58331534 instance=ExtResource("1_player")]
-position = Vector2(0, 40)
+position = Vector2(-138, 96)
+
+[node name="Snow" type="ColorRect" parent="." unique_id=485770860]
+material = SubResource("ShaderMaterial_snowfall")
+offset_left = -4096.0
+offset_top = -4096.0
+offset_right = 4096.0
+offset_bottom = 4096.0
+mouse_filter = 2
 
 [node name="BookPrint" type="CanvasLayer" parent="." unique_id=892971800]
 
@@ -356,12 +2038,7 @@ mouse_filter = 2
 layer = 2
 script = ExtResource("5_ui")
 
-[node name="Phrase" type="Label" parent="InteractionUI" unique_id=1727681310]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
+[node name="Phrase" parent="InteractionUI" unique_id=1727681310 instance=ExtResource("25_dialog_message")]
 
 [node name="Window" type="Control" parent="InteractionUI" unique_id=24775043]
 layout_mode = 3
@@ -379,36 +2056,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Panel" type="Panel" parent="InteractionUI/Window" unique_id=1414842631]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -110.0
-offset_right = 220.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Text" type="Label" parent="InteractionUI/Window/Panel" unique_id=591943028]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 420.0
-offset_bottom = 180.0
-text = "Текст"
-autowrap_mode = 2
-
-[node name="Hint" type="Label" parent="InteractionUI/Window/Panel" unique_id=1087710107]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 186.0
-offset_right = 420.0
-offset_bottom = 206.0
-text = "Esc — закрыть"
-horizontal_alignment = 1
+[node name="Panel" parent="InteractionUI/Window" unique_id=1414842631 instance=ExtResource("25_dialog_message")]
 
 [node name="SpinningBoard" type="Control" parent="InteractionUI/Window" unique_id=867131196]
 anchors_preset = 0
@@ -421,6 +2069,50 @@ offset_top = -240.0
 offset_right = 390.0
 offset_bottom = 240.0
 script = ExtResource("7_spinning_board")
+
+[node name="Background" type="TextureRect" parent="InteractionUI/Window/SpinningBoard" unique_id=1969248716]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 23.0
+offset_right = -20.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Fill" type="ColorRect" parent="InteractionUI/Window/SpinningBoard/Background" unique_id=803243904]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.88, 0.78, 0.64, 1)
+
+[node name="Frame" type="TextureRect" parent="InteractionUI/Window/SpinningBoard" unique_id=1518948866]
+show_behind_parent = true
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -54.0
+offset_right = 51.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("22_knitting_frame")
+expand_mode = 1
 
 [node name="Title" type="Label" parent="InteractionUI/Window/SpinningBoard" unique_id=245185065]
 layout_mode = 0
@@ -441,3 +2133,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MainMenu" parent="." unique_id=884588523 instance=ExtResource("6_menu")]
+
+[connection signal="spinning_layer_closed" from="InteractionUI" to="SpringWave" method="_on_spinning_layer_closed"]
+
+[editable path="Rabbit2"]
