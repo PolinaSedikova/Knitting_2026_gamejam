@@ -12,6 +12,8 @@ extends StaticBody2D
 @export var phrase_seconds := 3.0
 @export var interaction_radius := 48.0
 @export var ui_path: NodePath = ^"../InteractionUI"
+## Звук, который играет при подборе (kind = "disappear").
+@export_enum("none", "log") var sound := "none"
 
 var _ui: InteractionUI
 
@@ -63,6 +65,19 @@ func _activate(player: Node2D) -> void:
 		"window", "spinning":
 			_ui.show_window(text, player, kind == "spinning")
 		"disappear":
+			# Звук подбора — только если предмет не исчезает «тихо».
+			if sound != "none":
+				_play_sound()
 			queue_free()
 		_:
 			_ui.show_phrase(text, phrase_seconds)
+
+
+func _play_sound() -> void:
+	var audio := get_tree().get_first_node_in_group(&"audio")
+	if audio == null:
+		return
+	match sound:
+		"log":
+			if audio.has_method(&"play_log_pickup"):
+				audio.play_log_pickup()

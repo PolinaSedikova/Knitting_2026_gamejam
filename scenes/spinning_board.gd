@@ -53,6 +53,7 @@ var _thread := PackedVector2Array()
 var _nails := PackedVector2Array()
 var _nail_rims: Array[PackedVector2Array] = []
 var _lit_nails: Array[bool] = []
+var _thread_sound_on := false
 
 @onready var _title: Label = $Title
 @onready var _hint: TypewriterLabel = $Hint
@@ -61,6 +62,11 @@ var _lit_nails: Array[bool] = []
 
 func _ready() -> void:
 	_load_layer()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and is_inside_tree() and not is_visible_in_tree():
+		_set_thread_sound(false)
 
 
 func prepare_layer() -> void:
@@ -113,6 +119,7 @@ func _physics_process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
 	if _layer_finished:
+		_set_thread_sound(false)
 		if _message_time > 0.0:
 			_message_time -= delta
 			if _message_time <= 0.0:
@@ -125,9 +132,19 @@ func _physics_process(delta: float) -> void:
 	_move_needle(Vector2(motion.x, 0))
 	_move_needle(Vector2(0, motion.y))
 	_swing_needle((_tip - previous_tip) / delta, delta)
+	_set_thread_sound(not motion.is_zero_approx())
 	if _tip != previous_tip or _eye != previous_eye:
 		_update_lit_nails()
 		queue_redraw()
+
+
+func _set_thread_sound(active: bool) -> void:
+	if active == _thread_sound_on:
+		return
+	_thread_sound_on = active
+	var audio := get_tree().get_first_node_in_group(&"audio") as GameAudio
+	if audio:
+		audio.set_thread_pulling(active)
 
 
 func _update_lit_nails() -> void:
@@ -151,7 +168,13 @@ func _update_lit_nails() -> void:
 	_layer_finished = true
 	_message_time = 2.5
 	_hint.type_text("Слой готов!" if _layer_index + 1 < LAYERS.size() else "Рисунок готов!")
-	layer_completed.emit(_layer_index + 1)
+	var layer_number := _layer_index + 1
+	var audio := get_tree().get_first_node_in_group(&"audio") as GameAudio
+	if audio:
+		audio.play_layer_complete()
+		if layer_number == LAYERS.size():
+			audio.unlock_birds()
+	layer_completed.emit(layer_number)
 
 
 func _move_needle(motion: Vector2) -> void:
