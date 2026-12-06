@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bifjgr3t62ri5"]
+
+[ext_resource type="Script" uid="uid://c7y701sngdvpy" path="res://scenes/ending.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/dialog_message.tscn" id="2_message"]
+[ext_resource type="Texture2D" uid="uid://c13b44reao22w" path="res://assets/ui/morenf.png" id="3_granma"]
+
+[node name="Ending" type="Control" unique_id=1397536764]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Dialogue" type="Control" parent="." unique_id=1936536230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="Dialogue" unique_id=781369930]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.07, 0.28)
+
+[node name="Portrait" type="TextureRect" parent="Dialogue" unique_id=286414683]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -21.0
+offset_right = 153.54382
+offset_bottom = 23.0
+mouse_filter = 2
+texture = ExtResource("3_granma")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Message" parent="Dialogue" unique_id=579262417 instance=ExtResource("2_message")]
+layout_mode = 1
+anchors_preset = -1
+
+[node name="Credits" type="ColorRect" parent="." unique_id=950886208]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.09, 1)
+
+[node name="Center" type="CenterContainer" parent="Credits" unique_id=1833030849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Credits/Center" unique_id=619292936]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Credits/Center/Content" unique_id=689223582]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Гобелен Морены"
+horizontal_alignment = 1
+
+[node name="Team" type="Label" parent="Credits/Center/Content" unique_id=730447716]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Титры
+сделано для game jam 2026 командой ЧЕРЕПЧЕЛЫ"
+horizontal_alignment = 1
+
+[node name="Thanks" type="Label" parent="Credits/Center/Content" unique_id=637060415]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Спасибо за игру!"
+horizontal_alignment = 1
+
+[node name="MainMenu" type="Button" parent="Credits/Center/Content" unique_id=870929169]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "В главное меню"
+
+[connection signal="pressed" from="Credits/Center/Content/MainMenu" to="." method="_on_main_menu_pressed"]

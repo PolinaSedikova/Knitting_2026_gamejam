@@ -1,63 +1,165 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b43u7yc6e2liy"]
 
-[ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://gl7bqixhqgo6" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://daiom7whmefsx" path="res://assets/ui/snowflake.png" id="2_snowflake"]
+[ext_resource type="Texture2D" uid="uid://jgx70y5pdgve" path="res://assets/ui/menu_frame.svg" id="3_menu_frame"]
 
-[node name="MainMenu" type="CanvasLayer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_panel"]
+bg_color = Color(0.012, 0.013, 0.022, 1)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_menu_divider"]
+color = Color(0.61, 0.47, 0.32, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1077670958]
 layer = 10
 script = ExtResource("1_menu")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=140834859]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Backdrop" type="ColorRect" parent="Root"]
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1113599791]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05, 0.06, 0.07, 0.75)
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.08, 0.44)
 
-[node name="Panel" type="Panel" parent="Root"]
+[node name="Backdrop" type="ColorRect" parent="Root" unique_id=934358231]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -241.0
+offset_right = 241.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.026, 0.029, 0.047, 1)
+
+[node name="Panel" type="Panel" parent="Root" unique_id=204946359]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -130.0
-offset_right = 180.0
-offset_bottom = 130.0
+offset_left = -210.0
+offset_top = -210.0
+offset_right = 210.0
+offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
 
-[node name="VBox" type="VBoxContainer" parent="Root/Panel"]
+[node name="Ornament" type="TextureRect" parent="Root/Panel" unique_id=1826615900]
+texture_filter = 2
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = 28.0
-offset_right = -32.0
-offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 18
+mouse_filter = 2
+texture = ExtResource("3_menu_frame")
+expand_mode = 1
 
-[node name="Title" type="Label" parent="Root/Panel/VBox"]
-text = "Knitting"
+[node name="VBox" type="VBoxContainer" parent="Root/Panel" unique_id=1910732920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = 34.0
+offset_right = -42.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Emblem" type="TextureRect" parent="Root/Panel/VBox" unique_id=384341902]
+texture_filter = 4
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_snowflake")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Root/Panel/VBox" unique_id=97763996]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.79, 1)
+theme_override_font_sizes/font_size = 42
+text = "Гобелен Морены"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 32
 
-[node name="Continue" type="Button" parent="Root/Panel/VBox"]
-custom_minimum_size = Vector2(0, 44)
+[node name="Divider" type="HSeparator" parent="Root/Panel/VBox" unique_id=1975516521]
+custom_minimum_size = Vector2(144, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_menu_divider")
+
+[node name="Continue" type="Button" parent="Root/Panel/VBox" unique_id=1222044225]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.88, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_hover_color = Color(0.372549, 0.423529, 0.737255, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Начать игру"
+flat = true
 
-[node name="Quit" type="Button" parent="Root/Panel/VBox"]
+[node name="Snowflake" type="TextureRect" parent="Root/Panel/VBox/Continue" unique_id=1610974388]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 4
+layout_mode = 0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("2_snowflake")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Quit" type="Button" parent="Root/Panel/VBox" unique_id=1587075672]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.76, 0.73, 1)
+theme_override_colors/font_focus_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_hover_color = Color(0.372549, 0.423529, 0.737255, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Выйти из игры"
+flat = true
+
+[node name="Snowflake" type="TextureRect" parent="Root/Panel/VBox/Quit" unique_id=566815408]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture_filter = 4
+layout_mode = 0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("2_snowflake")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="pressed" from="Root/Panel/VBox/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Root/Panel/VBox/Quit" to="." method="_on_quit_pressed"]

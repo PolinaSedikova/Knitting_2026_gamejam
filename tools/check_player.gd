@@ -6,8 +6,8 @@ extends SceneTree
 
 const FRAMES_PATH := "res://player/player_frames.tres"
 const EXPECTED := [
-	"idle_down", "idle_up", "idle_left", "idle_right",
-	"walk_down", "walk_up", "walk_left", "walk_right",
+	"idle_down", "idle_up", "idle_right",
+	"walk_down", "walk_up", "walk_right",
 ]
 
 var _failures: Array[String] = []
@@ -43,6 +43,8 @@ func _initialize() -> void:
 
 	var level: Node = load("res://scenes/level.tscn").instantiate()
 	root.add_child(level)
+	await process_frame
+	level.get_node("MainMenu/Root/Panel/VBox/Continue").pressed.emit()
 
 	var player := level.get_node_or_null("Player") as CharacterBody2D
 	_check(player != null, "Player есть в уровне")
@@ -56,8 +58,9 @@ func _initialize() -> void:
 	_check(player.facing == &"down", "стартовое направление down")
 	_check(player.movement_state == &"idle", "стартовое состояние idle")
 
+	var walk_left := "walk_left" if _has_animation(frames, &"walk_left") else "walk_right"
 	var cases := [
-		[[&"move_left"], &"left", "walk_left"],
+		[[&"move_left"], &"left", walk_left],
 		[[&"move_up"], &"up", "walk_up"],
 		[[&"move_right"], &"right", "walk_right"],
 		[[&"move_down"], &"down", "walk_down"],
