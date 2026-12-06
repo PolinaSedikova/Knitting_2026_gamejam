@@ -33,6 +33,7 @@ var _thread := PackedVector2Array()
 var _nails := PackedVector2Array()
 var _nail_rims: Array[PackedVector2Array] = []
 var _lit_nails: Array[bool] = []
+var _thread_sound_on := false
 
 @onready var _title: Label = $Title
 @onready var _hint: Label = $Hint
@@ -41,6 +42,12 @@ var _lit_nails: Array[bool] = []
 
 func _ready() -> void:
 	_load_layer()
+
+
+func _notification(what: int) -> void:
+	# Окно закрыли посреди натяжения — глушим звук.
+	if what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
+		_set_thread_sound(false)
 
 
 func prepare_layer() -> bool:
@@ -79,8 +86,10 @@ func _load_layer() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_visible_in_tree():
+		_set_thread_sound(false)
 		return
 	if _layer_finished:
+		_set_thread_sound(false)
 		_message_time -= delta
 		if _message_time <= 0.0:
 			close_requested.emit()
@@ -92,9 +101,21 @@ func _physics_process(delta: float) -> void:
 	_move_needle(Vector2(motion.x, 0))
 	_move_needle(Vector2(0, motion.y))
 	_swing_needle((_tip - previous_tip) / delta, delta)
+	# Звук тянущейся нити, пока игрок ведёт иглу.
+	_set_thread_sound(not motion.is_zero_approx())
 	if _tip != previous_tip or _eye != previous_eye:
 		_update_lit_nails()
 		queue_redraw()
+
+
+## Включает/выключает зацикленный звук натягиваемой нити.
+func _set_thread_sound(active: bool) -> void:
+	if active == _thread_sound_on:
+		return
+	_thread_sound_on = active
+	var audio := get_tree().get_first_node_in_group(&"audio")
+	if audio and audio.has_method(&"set_thread_pulling"):
+		audio.set_thread_pulling(active)
 
 
 func _update_lit_nails() -> void:
@@ -116,7 +137,24 @@ func _update_lit_nails() -> void:
 			_hint.text = "Слой готов! Можно приступать к следующему слою."
 		else:
 			_hint.text = "Все слои готовы!"
+			# Ковёр готов целиком — теперь можно петь птицам.
+			_unlock_birds()
+		_play_layer_sound()
 		layer_completed.emit(_layer_index + 1)
+
+
+## Последний слой готов — будим птиц.
+func _unlock_birds() -> void:
+	var audio := get_tree().get_first_node_in_group(&"audio")
+	if audio and audio.has_method(&"unlock_birds"):
+		audio.unlock_birds()
+
+
+## Звук готового слоя ковра.
+func _play_layer_sound() -> void:
+	var audio := get_tree().get_first_node_in_group(&"audio")
+	if audio and audio.has_method(&"play_layer_complete"):
+		audio.play_layer_complete()
 
 
 func _move_needle(motion: Vector2) -> void:

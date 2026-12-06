@@ -85,8 +85,51 @@ player.set_facing(&"left")
 Сигналы: `direction_changed(direction)` и `movement_state_changed(state)`,
 где `state` — `idle` / `walk` / `run`.
 
-## Проверка
+## Звук
 
+Все звуки — заглушки в `assets/audio/`, сгенерированные скриптом
+`tools/generate_placeholder_sounds.py` (без сторонних зависимостей).
+Замените WAV-файлы своими, сохранив имена, или перегенерируйте:
+
+```sh
+python3 tools/generate_placeholder_sounds.py
+```
+
+Узел **Audio** (`scenes/audio.gd`, группа `audio`) лежит в `level.tscn`
+и содержит все проигрыватели. Другие скрипты обращаются к нему через
+`get_tree().get_first_node_in_group(&"audio")`.
+
+| Файл | Когда играет |
+| --- | --- |
+| `footstep_snow_1..4.wav` | шаги игрока (`walk_stride` / `run_stride` пикселей пути) |
+| `ambient_wind.wav` | фоновый ветер, тихо, зациклен, слышен и в меню |
+| `leaf_rustle.wav` | в конце анимации побега кролика (`rabbit.gd`) |
+| `log_pickup.wav` | при подборе полена (`Interactable.sound = "log"`) |
+| `thread_pull.wav` | пока игрок ведёт иглу в прялке (`spinning_board.gd`) |
+| `layer_complete.wav` | когда слой ковра готов (`spinning_board.gd`) |
+| `birds_singing.mp3` | пение птиц после завершения всех слоёв ковра |
+| `snow_step.wav` | дополнительный вариант шага (старый файл) |
+| `layer_complete.aup` | исходник Audacity для `layer_complete.wav` (не играет) |
+
+Громкость, шаг и разброс высоты тона настраиваются в инспекторе узла
+**Audio**. Для нового подбираемого предмета достаточно поставить
+`kind = "disappear"` и `sound = "log"` в инспекторе.
+
+### Пение птиц
+
+Птицы начинают петь только после того, как готовы **все слои ковра**:
+в этот момент `spinning_board.gd` вызывает `unlock_birds()`. До этого звук
+молчит, даже если вызвать `play_birds()` вручную.
+
+Свои записи положите в `assets/audio/` под именем `birds_singing.mp3`
+(поддерживаются mp3/ogg/wav) или `bird_1.wav`, `bird_2.wav`, `bird_3.wav`
+(можно любое подмножество — отсутствующие файлы просто пропускаются).
+Файл выбирается случайно и играет раз в
+`bird_min_interval`–`bird_max_interval` секунд (по умолчанию 8–22 с; первая
+песня — через `bird_first_delay_min`–`bird_first_delay_max` после готовности),
+громкость — `bird_volume_db`.
+
+## Проверка
 ```sh
 GODOT="/Applications/Godot.app/Contents/MacOS/Godot"
 "$GODOT" --headless --path . --script tools/check_player.gd

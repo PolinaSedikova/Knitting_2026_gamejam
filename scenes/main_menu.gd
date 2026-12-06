@@ -35,6 +35,10 @@ func _on_continue_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
+	# Гасим звук перед выходом, чтобы не оставался висящий аудиопоток.
+	var audio := get_tree().get_first_node_in_group(&"audio")
+	if audio and audio.has_method(&"shutdown"):
+		audio.shutdown()
 	get_tree().quit()
 
 

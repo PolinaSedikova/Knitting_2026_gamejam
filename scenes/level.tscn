@@ -32,6 +32,7 @@
 [ext_resource type="Shader" uid="uid://cyviei1ljuvku" path="res://scenes/snowfall.gdshader" id="23_snowfall"]
 [ext_resource type="Texture2D" uid="uid://cra0l54lq0d0d" path="res://assets/interactables/log.png" id="24_log"]
 [ext_resource type="PackedScene" path="res://scenes/dialog_message.tscn" id="25_dialog_message"]
+[ext_resource type="Script" uid="uid://cel4bic2v0kqe" path="res://scenes/audio.gd" id="26_audio"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spring_forest"]
 resource_local_to_scene = true
@@ -49,7 +50,7 @@ shader_parameter/wave_origin = Vector2(0, 0)
 shader_parameter/wave_radius = 0.0
 shader_parameter/wave_highlight = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_kih21"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_gur6y"]
 resource_local_to_scene = true
 radius = 137.36447
 
@@ -61,9 +62,6 @@ size = Vector2(59, 1479)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spinning_wheel"]
 size = Vector2(56, 35)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
-size = Vector2(42, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_villager"]
 animations = [{
@@ -92,13 +90,16 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("17_baba8")
 }],
-"loop": 1,
+"loop": true,
 "name": &"baba",
 "speed": 2.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
 radius = 19.646883
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
+size = Vector2(42, 16)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_snowfall"]
 shader = ExtResource("23_snowfall")
@@ -196,7 +197,7 @@ position = Vector2(172, -299)
 position = Vector2(-262, -127)
 
 [node name="ActivationRadius" parent="Rabbit2" index="0" unique_id=1100248969]
-shape = SubResource("CircleShape2D_kih21")
+shape = SubResource("CircleShape2D_gur6y")
 
 [node name="Sprite" parent="Rabbit2" index="1" unique_id=66301092]
 position = Vector2(13.08, -7)
@@ -1993,18 +1994,19 @@ offset = Vector2(0, -258)
 position = Vector2(-6, -29)
 shape = SubResource("CircleShape2D_npc")
 
-[node name="RemovableLog" type="StaticBody2D" parent="." groups=["interactable"]]
+[node name="RemovableLog" type="StaticBody2D" parent="." unique_id=631766008 groups=["interactable"]]
 position = Vector2(-80, 42)
 script = ExtResource("4_interactable")
 kind = "disappear"
+sound = "log"
 
-[node name="Sprite" type="Sprite2D" parent="RemovableLog"]
+[node name="Sprite" type="Sprite2D" parent="RemovableLog" unique_id=174152008]
+texture_filter = 2
 position = Vector2(0, -8)
 scale = Vector2(0.25, 0.25)
-texture_filter = 2
 texture = ExtResource("24_log")
 
-[node name="Shape" type="CollisionShape2D" parent="RemovableLog"]
+[node name="Shape" type="CollisionShape2D" parent="RemovableLog" unique_id=1469046771]
 position = Vector2(0, -6)
 rotation = 0.75
 shape = SubResource("RectangleShape2D_log")
@@ -2014,11 +2016,14 @@ position = Vector2(-138, 96)
 
 [node name="Snow" type="ColorRect" parent="." unique_id=485770860]
 material = SubResource("ShaderMaterial_snowfall")
-offset_left = -4096.0
-offset_top = -4096.0
-offset_right = 4096.0
-offset_bottom = 4096.0
+offset_left = -567.0
+offset_top = -889.0
+offset_right = 522.0
+offset_bottom = 384.0
 mouse_filter = 2
+
+[node name="Audio" type="Node2D" parent="." unique_id=999965434 groups=["audio"]]
+script = ExtResource("26_audio")
 
 [node name="BookPrint" type="CanvasLayer" parent="." unique_id=892971800]
 
@@ -2039,6 +2044,7 @@ layer = 2
 script = ExtResource("5_ui")
 
 [node name="Phrase" parent="InteractionUI" unique_id=1727681310 instance=ExtResource("25_dialog_message")]
+anchors_preset = 12
 
 [node name="Window" type="Control" parent="InteractionUI" unique_id=24775043]
 layout_mode = 3
@@ -2057,6 +2063,14 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="Panel" parent="InteractionUI/Window" unique_id=1414842631 instance=ExtResource("25_dialog_message")]
+layout_mode = 0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 228.0
 
 [node name="SpinningBoard" type="Control" parent="InteractionUI/Window" unique_id=867131196]
 anchors_preset = 0
