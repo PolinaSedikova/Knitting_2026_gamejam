@@ -1,4 +1,4 @@
-# Morena's Cloth (Гобелен Морены) 🧵❄️🌸
+# Гобелен Морены
 
 **Жанр:** 2D Puzzle / Point-and-Click  
 **Платформа:** Windows / Web / Android  
